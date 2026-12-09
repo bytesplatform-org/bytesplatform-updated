@@ -22,10 +22,7 @@ type ShowreelPlayerProps = {
   fit?: "cover" | "contain";
 };
 
-const SHOWREEL_SOURCES: VideoSource[] = [
-  { src: "/showreel/showreel-av1.webm", type: 'video/webm; codecs="av01,opus"' },
-  { src: "/showreel/showreel.mp4", type: "video/mp4" },
-];
+const SHOWREEL_SOURCES: VideoSource[] = [{ src: "/showreel/showreel.mp4", type: "video/mp4" }];
 
 const formatTime = (seconds: number) => {
   if (!Number.isFinite(seconds)) return "0:00";
