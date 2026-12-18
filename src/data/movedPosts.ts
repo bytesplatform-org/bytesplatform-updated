@@ -17,6 +17,7 @@ export const renamedPosts: Record<string, string> = {
   "how-to-build-a-strong-brand-community-2025": "brand-community",
   "how-to-build-an-augmented-reality-app-in-2025": "augmented-reality-app",
   "top-5-mobile-app-development-trends-2026": "mobile-app-development-trends",
+  "8-seo-trends-for-2026": "seo-trends",
 };
 
 export const retiredPosts: Record<string, string> = {
