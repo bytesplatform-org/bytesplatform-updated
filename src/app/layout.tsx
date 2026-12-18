@@ -121,6 +121,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement;d.setAttribute('data-site-loading','');d.setAttribute('data-site-transition','');setTimeout(function(){if(!document.querySelector('[data-live]')){d.removeAttribute('data-site-loading');d.removeAttribute('data-site-transition')}},8000)}}catch(e){}`,
           }}
         />
+        {/* Google Tag Manager, which loads Google Analytics (GA4). Its tags fire
+            off the gtag('js') call below. */}
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MWRGBJDX" />
+        <script
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());`,
+          }}
+        />
         {/* Google's preferred-sources runtime. Our own GoogleSourceButton calls
             its addPreferredSource() API to open Google's "Add as a preferred
             source" popup; if this script is blocked, the button is a plain link. */}
