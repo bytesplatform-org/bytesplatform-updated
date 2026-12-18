@@ -26,7 +26,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = post.seo?.metaDescription?.trim() || post.excerpt;
   const url = `/blogs/${post.slug}`;
   return {
-    title,
+    // No " · BytesPlatform" suffix on posts: it pushed most titles past the length Google displays.
+    title: { absolute: title },
     description,
     keywords: post.seo?.keywords,
     // A post can name another page as its canonical in Sanity (seo.canonicalUrl).
