@@ -504,3 +504,6 @@
 @media (prefers-reduced-motion: reduce) {
   .card { animation: none; }
 }
+
+/* Waits for the site loader's reveal (see globals.css). */
+:global(html[data-site-loading]) .card { animation-play-state: paused; }

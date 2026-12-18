@@ -348,3 +348,6 @@
   .ringWord { animation: none; }
   .sector { opacity: 1; }
 }
+
+/* Waits for the site loader's reveal (see globals.css). */
+:global(html[data-site-loading]) .ringWord { animation-play-state: paused; }

@@ -143,8 +143,19 @@ export function createDiveScene(opts: DiveOptions) {
     el.style.transform = t > 0 ? `translateX(${x}px)` : "";
   };
 
-  const startTop = () => opts.section.getBoundingClientRect().top + window.scrollY + opts.startOffset();
-  const nextTop = () => opts.next.getBoundingClientRect().top + window.scrollY;
+  // The band's ends only move when the page's layout does, which is when
+  // ScrollTrigger refreshes. Measuring them live meant two layout reads on
+  // every frame of the whole page (the autoplay asks each tick), each one
+  // forcing the styles written earlier that frame to be worked out again.
+  let bandStart = 0;
+  let bandEnd = 0;
+  const measureBand = () => {
+    bandStart = opts.section.getBoundingClientRect().top + window.scrollY + opts.startOffset();
+    bandEnd = opts.next.getBoundingClientRect().top + window.scrollY;
+  };
+  const startTop = () => bandStart;
+  const nextTop = () => bandEnd;
+  measureBand();
 
   function render() {
     const h = Math.max(1, window.innerHeight);
@@ -222,10 +233,10 @@ export function createDiveScene(opts: DiveOptions) {
   });
 
   const trigger = ScrollTrigger.create({
-    start: () => startTop() - 1,
-    end: () => nextTop() + 1,
+    start: () => { measureBand(); return bandStart - 1; },
+    end: () => bandEnd + 1,
     onUpdate: render,
-    onRefresh: () => { aim(); render(); },
+    onRefresh: () => { measureBand(); aim(); render(); },
     // Leaving the band either way must land on its exact end state.
     onLeave: render,
     onLeaveBack: render,

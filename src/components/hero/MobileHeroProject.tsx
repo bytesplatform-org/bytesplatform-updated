@@ -108,9 +108,13 @@ export default function MobileHeroProject() {
         </clipPath>
       </svg>
       <div ref={blobRef} className={styles.blob} style={{ clipPath: `url(#${clipId})` }}>
+        {/* Lazy: the stage is display:none from 640px up, so desktops never
+            fetch it; on phones it is in the first screen and loads at once. */}
         <img
-          src="/hero/mobile-blob-image-1.png"
+          src="/hero/mobile-blob-image-1.webp"
           alt=""
+          loading="lazy"
+          decoding="async"
           className={styles.image}
           draggable={false}
         />

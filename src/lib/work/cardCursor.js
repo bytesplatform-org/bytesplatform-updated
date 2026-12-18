@@ -8,15 +8,22 @@ export function createCardCursor(reducedMotion) {
   element.setAttribute('aria-hidden', 'true');
   element.innerHTML = '<span class="work-card-cursor-icon"><svg viewBox="0 0 32 32" fill="none"><path d="M8 24 24 8M8 8h16v16" /></svg></span>';
   document.body.appendChild(element);
+  // Its WebGL context is created on the first hover, not with the Work scene:
+  // it is a whole second context, and touch screens never need it.
   let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(160, 160);
-    renderer.setClearColor(0, 0);
-    element.prepend(renderer.domElement);
-  } catch {
-    element.classList.add('work-card-cursor--fallback');
+  let rendererTried = false;
+  function ensureRenderer() {
+    if (rendererTried) return;
+    rendererTried = true;
+    try {
+      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(160, 160);
+      renderer.setClearColor(0, 0);
+      element.prepend(renderer.domElement);
+    } catch {
+      element.classList.add('work-card-cursor--fallback');
+    }
   }
   const uniforms = {
     uOpen: { value: 0 }, uTime: { value: 0 },
@@ -85,6 +92,7 @@ export function createCardCursor(reducedMotion) {
       if (!positioned) { current.copy(target); positioned = true; }
     },
     show(available = true) {
+      ensureRenderer();
       element.dataset.available = String(available);
       visible = true;
       element.classList.add('is-visible');

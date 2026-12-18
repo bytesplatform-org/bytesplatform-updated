@@ -130,12 +130,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: `window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());`,
           }}
         />
-        {/* Google's preferred-sources runtime. Our own GoogleSourceButton calls
-            its addPreferredSource() API to open Google's "Add as a preferred
-            source" popup; if this script is blocked, the button is a plain link. */}
-        <script async src="https://news.google.com/swg/js/v1/publisher.js" />
       </head>
       <body className="relative antialiased">
+        {/* Google's preferred-sources runtime. Our own GoogleSourceButton calls
+            its addPreferredSource() API to open Google's "Add as a preferred
+            source" popup; if this script is blocked (or not loaded yet), the
+            button is a plain link. Loaded after the page: an async script in
+            the head still holds back the load event, which the loader waits on. */}
+        <Script src="https://news.google.com/swg/js/v1/publisher.js" strategy="lazyOnload" />
         <Script id="restart-on-refresh" strategy="beforeInteractive">
           {`if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
             history.scrollRestoration = 'manual';

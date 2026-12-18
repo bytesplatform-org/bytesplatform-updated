@@ -7,6 +7,7 @@ import { createCardPortal } from './cardPortal';
 import { createCaseGallery } from './caseGallery';
 import { createCasePalette } from './casePalette';
 import { createCardCursor } from './cardCursor';
+import { buildBraidTubes } from './braidGeometry';
 import { projects } from '@/data/projects';
 
 // Enable to restore the camera transition and internal case studies.
@@ -360,13 +361,20 @@ scene.add(
 // PEARL BRAID AND ORBITAL SURROUNDINGS
 // ======================================================
 
-const environmentGenerator = new THREE.PMREMGenerator(renderer);
-const studio = new RoomEnvironment();
-const studioEnvironment = environmentGenerator.fromScene(studio, 0.04);
-scene.environment = studioEnvironment.texture;
+// The studio reflections are rendered on the GPU from a small room scene. It
+// is the costliest step of setting up, so it waits for warmUp (idle time
+// before Work is reached), or the first frame if Work comes sooner.
+let studioEnvironment = null;
 scene.environmentIntensity = 0.65;
-studio.dispose();
-environmentGenerator.dispose();
+function ensureEnvironment() {
+  if (studioEnvironment || disposed) return;
+  const environmentGenerator = new THREE.PMREMGenerator(renderer);
+  const studio = new RoomEnvironment();
+  studioEnvironment = environmentGenerator.fromScene(studio, 0.04);
+  scene.environment = studioEnvironment.texture;
+  studio.dispose();
+  environmentGenerator.dispose();
+}
 
 const pearlMaterial = new THREE.MeshStandardMaterial({
   color: 0xc8c1b3, roughness: 0.3, metalness: 0.4
@@ -381,60 +389,41 @@ const filamentMaterial = new THREE.MeshStandardMaterial({
 const grooveMaterial = new THREE.MeshStandardMaterial({
   color: 0xd6d1c7, roughness: 0.36, metalness: 0.28
 });
+const braidMaterials = { ribbon: pearlMaterial, groove: grooveMaterial, silver: silverMaterial, filament: filamentMaterial };
 
-// The braid's vertical extent. Portrait screens widen the FOV to keep a card
-// in frame (see updateCameraFov) and the closing parallax looks further down,
-// so it runs well past the camera's travel (y 8.9 → 3.75) at both ends.
-const ROOT_BOTTOM_Y = -34;
-const ROOT_TOP_Y = 30;
-const ROOT_STEP = 0.2;
-const ROOT_POINTS = Math.round((ROOT_TOP_Y - ROOT_BOTTOM_Y) / ROOT_STEP) + 1;
-// Tube segments per world unit, as the original 36-unit braid had them.
-const rootSegments = (perOriginal) => Math.round(perOriginal * (ROOT_TOP_Y - ROOT_BOTTOM_Y) / 36);
-
-function braidPoint(y, phase, radius = 0.57) {
-  const angle = y * 0.46 + phase;
-  return new THREE.Vector3(
-    Math.cos(angle) * radius + Math.sin(y * 0.21) * 0.12,
-    y,
-    Math.sin(angle) * radius
-  );
-}
-
-function braidCurve(phase, radius, offset = 0) {
-  return new THREE.CatmullRomCurve3(Array.from({ length: ROOT_POINTS }, (_, i) => {
-    const y = ROOT_BOTTOM_Y + i * ROOT_STEP;
-    const point = braidPoint(y, phase, radius);
-    point.x += Math.cos(y * 0.46 + phase + offset) * 0.025;
-    return point;
-  }));
-}
-
-for (let strand = 0; strand < 3; strand++) {
-  const phase = strand * Math.PI * 2 / 3;
-  const ribbon = new THREE.Mesh(
-    new THREE.TubeGeometry(braidCurve(phase, 0.57), rootSegments(420), 0.34, 20, false),
-    pearlMaterial
-  );
-  rootGroup.add(ribbon);
-  // Fine longitudinal ribs give the pearl strands a woven surface.
-  for (let rib = -3; rib <= 3; rib++) {
-    const curve = new THREE.CatmullRomCurve3(Array.from({ length: ROOT_POINTS }, (_, i) => {
-      const y = ROOT_BOTTOM_Y + i * ROOT_STEP;
-      const point = braidPoint(y, phase);
-      const angle = y * 0.46 + phase + rib * 0.15;
-      point.x += Math.cos(angle) * 0.342;
-      point.z += Math.sin(angle) * 0.342;
-      return point;
-    }));
-    rootGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, rootSegments(300), 0.007, 4, false), grooveMaterial));
+// The braid's tubes are generated in a worker (see braidGeometry.js) and added
+// when they arrive; without workers, here and now.
+let braidWorker = null;
+function addBraid(tubes) {
+  if (disposed) return;
+  for (const tube of tubes) {
+    const geometry = new THREE.BufferGeometry();
+    geometry.setIndex(new THREE.BufferAttribute(tube.index, 1));
+    geometry.setAttribute('position', new THREE.BufferAttribute(tube.position, 3));
+    geometry.setAttribute('normal', new THREE.BufferAttribute(tube.normal, 3));
+    geometry.setAttribute('uv', new THREE.BufferAttribute(tube.uv, 2));
+    rootGroup.add(new THREE.Mesh(geometry, braidMaterials[tube.kind]));
   }
-  rootGroup.add(new THREE.Mesh(
-    new THREE.TubeGeometry(braidCurve(phase + 0.13, 0.95), rootSegments(420), 0.052, 10, false), silverMaterial
-  ));
-  rootGroup.add(new THREE.Mesh(
-    new THREE.TubeGeometry(braidCurve(phase + 0.13, 1.025), rootSegments(420), 0.02, 8, false), filamentMaterial
-  ));
+  // Warm-up may already have compiled the scene without these meshes.
+  if (warming) compileAhead();
+}
+try {
+  braidWorker = new Worker(new URL('./braidGeometry.worker.js', import.meta.url), { type: 'module' });
+  braidWorker.onmessage = event => {
+    braidWorker?.terminate();
+    braidWorker = null;
+    addBraid(event.data);
+  };
+  braidWorker.onerror = () => {
+    braidWorker?.terminate();
+    braidWorker = null;
+    addBraid(buildBraidTubes());
+  };
+  braidWorker.postMessage(null);
+} catch {
+  braidWorker = null;
+  // After setup has finished, as the worker's answer would be.
+  queueMicrotask(() => addBraid(buildBraidTubes()));
 }
 
 const surroundings = new THREE.Group();
@@ -596,23 +585,110 @@ resizeGlassTarget();
 // ======================================================
 
 const imageLoader = new THREE.TextureLoader();
+// Image bitmaps are decoded off the main thread. A plain image is decoded the
+// first time it is uploaded, which put every card's decode into the one frame
+// the dive lands on. The bitmap is flipped while decoding: WebGL ignores flipY
+// for bitmaps.
+const bitmapLoader = typeof createImageBitmap === 'function'
+  ? new THREE.ImageBitmapLoader().setOptions({ imageOrientation: 'flipY', premultiplyAlpha: 'none' })
+  : null;
 const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
 
 // `ready` and `aspect` stay on the media record so the card and portal
 // shaders can fall back to tinted glass and cover-fit once it loads.
 function createImageTexture(source) {
   const media = { ready: false, aspect: 16 / 9, texture: null };
-  media.texture = imageLoader.load(source, texture => {
+  const loaded = texture => {
     if (disposed) return;
     media.aspect = texture.image.width / texture.image.height;
     media.ready = true;
-  });
+    queueUpload(texture);
+  };
+  if (bitmapLoader) {
+    media.texture = new THREE.Texture();
+    media.texture.flipY = false;
+    bitmapLoader.load(source, bitmap => {
+      if (disposed) { bitmap.close?.(); return; }
+      media.texture.image = bitmap;
+      media.texture.needsUpdate = true;
+      loaded(media.texture);
+    });
+  } else {
+    media.texture = imageLoader.load(source, loaded);
+  }
   // Image textures use an sRGB internal format, so samples arrive linear.
   media.texture.colorSpace = THREE.SRGBColorSpace;
   media.texture.anisotropy = Math.min(8, maxAnisotropy);
   media.texture.wrapS = THREE.ClampToEdgeWrapping;
   media.texture.wrapT = THREE.ClampToEdgeWrapping;
   return media;
+}
+
+// ======================================================
+// WARM-UP
+// ======================================================
+
+// Work's first frame used to upload every card image and compile every shader
+// at once: a long freeze just as the dive lands. warmUp() does both ahead,
+// while the earlier sections are on screen: shaders in one go, then one image
+// per idle moment.
+const pendingUploads = [];
+let warming = false;
+let uploadScheduled = false;
+const whenIdle = typeof requestIdleCallback === 'function'
+  ? callback => requestIdleCallback(callback)
+  : callback => setTimeout(() => callback(null), 60);
+
+function queueUpload(texture) {
+  pendingUploads.push(texture);
+  scheduleUploads();
+}
+
+function scheduleUploads() {
+  if (!warming || uploadScheduled || disposed || !pendingUploads.length) return;
+  uploadScheduled = true;
+  whenIdle(deadline => {
+    uploadScheduled = false;
+    if (disposed) return;
+    do renderer.initTexture(pendingUploads.shift());
+    while (pendingUploads.length && deadline && deadline.timeRemaining() > 12);
+    scheduleUploads();
+  });
+}
+
+function compileAhead() {
+  if (typeof renderer.compileAsync !== 'function') return;
+  // Programs depend on the target, tone mapping and shadows, so compile in
+  // the same states animate() renders in: the glass pass, then the screen.
+  const target = renderer.getRenderTarget();
+  const toneMapping = renderer.toneMapping;
+  const shadows = renderer.shadowMap.enabled;
+  renderer.shadowMap.enabled = true;
+  try {
+    renderer.toneMapping = THREE.NoToneMapping;
+    renderer.setRenderTarget(glassSceneTarget);
+    void renderer.compileAsync(scene, camera).catch(() => {});
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.setRenderTarget(null);
+    void renderer.compileAsync(scene, camera).catch(() => {});
+  } finally {
+    renderer.setRenderTarget(target);
+    renderer.toneMapping = toneMapping;
+    renderer.shadowMap.enabled = shadows;
+  }
+}
+
+function warmUp() {
+  if (warming || disposed) return;
+  warming = true;
+  // One costly step per idle moment: the reflections now, the shaders (which
+  // depend on them) next, then each image as it is ready.
+  ensureEnvironment();
+  whenIdle(() => {
+    if (disposed) return;
+    compileAhead();
+    scheduleUploads();
+  });
 }
 
 
@@ -1847,6 +1923,7 @@ updateCamera();
 function animate() {
 
   if (disposed || suspended) return;
+  ensureEnvironment();
 
 
   const elapsed =
@@ -1915,6 +1992,7 @@ function animate() {
 
 return {
   frame: animate,
+  warmUp,
   resize,
   setProgress(progress) { targetScroll = THREE.MathUtils.clamp(progress, 0, 1); },
   /** Moves the frame up by `px` CSS pixels (0 resets), for scroll parallax. */
@@ -1973,7 +2051,8 @@ return {
     });
     resources.forEach(resource => resource.dispose());
     backgroundTexture.dispose();
-    studioEnvironment.dispose();
+    studioEnvironment?.dispose();
+    braidWorker?.terminate();
     glassSceneTarget.dispose();
     if (ownsRenderer) renderer.dispose();
   }

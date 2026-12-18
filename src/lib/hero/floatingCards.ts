@@ -35,8 +35,15 @@ export async function createFloatingCards(signal: AbortSignal): Promise<Floating
   }));
   if (signal.aborted) return null;
 
-  // Bake the black mounts and soft-focus variants once, not every frame.
-  const cards = loaded.filter(images => images.length).map(images => {
+  // Bake the black mounts and soft-focus variants once, not every frame. One
+  // card per task: baking all of them at once held the main thread for a long
+  // stretch while the loader counts. The heavy blurs are baked at half size:
+  // with no fine detail left, they scale back up unchanged.
+  const cards: { levels: HTMLCanvasElement[] }[] = [];
+  for (const images of loaded) {
+    if (!images.length) continue;
+    if (cards.length) await new Promise(resolve => setTimeout(resolve, 0));
+    if (signal.aborted) return null;
     const sharp = document.createElement("canvas");
     sharp.width = 720;
     sharp.height = 540;
@@ -53,17 +60,18 @@ export async function createFloatingCards(signal: AbortSignal): Promise<Floating
     });
     // Precompute a depth-of-field pyramid. Mix adjacent levels at runtime.
     const levels = [0, 4, 10, 20, 34].map(blur => {
+      const k = blur >= 10 ? 0.5 : 1;
       const surface = document.createElement("canvas");
-      surface.width = 960;
-      surface.height = 780;
+      surface.width = 960 * k;
+      surface.height = 780 * k;
       const b = surface.getContext("2d")!;
-      b.filter = blur ? `blur(${blur}px)` : "none";
-      b.drawImage(sharp, 120, 120);
+      b.filter = blur ? `blur(${blur * k}px)` : "none";
+      b.drawImage(sharp, 120 * k, 120 * k, 720 * k, 540 * k);
       return surface;
     });
     sharp.width = sharp.height = 1;
-    return { levels };
-  });
+    cards.push({ levels });
+  }
   if (!cards.length) return null;
 
   const blend = document.createElement("canvas");
@@ -131,10 +139,10 @@ export async function createFloatingCards(signal: AbortSignal): Promise<Floating
         blendCtx.clearRect(0, 0, 960, 780);
         blendCtx.globalCompositeOperation = "source-over";
         blendCtx.globalAlpha = 1 - mix;
-        blendCtx.drawImage(card.levels[lower], 0, 0);
+        blendCtx.drawImage(card.levels[lower], 0, 0, 960, 780);
         blendCtx.globalCompositeOperation = "lighter";
         blendCtx.globalAlpha = mix;
-        blendCtx.drawImage(card.levels[upper], 0, 0);
+        blendCtx.drawImage(card.levels[upper], 0, 0, 960, 780);
         ctx.drawImage(blend, centerX - w / 2 - pad, centerY - h / 2 - pad, w + pad * 2, h + pad * 2);
       }
       ctx.globalAlpha = 1;

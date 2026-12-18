@@ -25,10 +25,16 @@ export default function ScrollIndicator() {
     // Pick dark or light by reading the background behind the track. (Not
     // mix-blend-mode: mobile Safari doesn't blend fixed layers with the page,
     // so a blended pill rendered as paper on paper — invisible on phones.)
+    // The track is fixed, so its centre only moves on resize.
+    let centre: { x: number; y: number } | null = null;
+    let lastTone = -Infinity;
     const tone = () => {
-      const rect = el.getBoundingClientRect();
-      const x = rect.left + rect.width / 2;
-      const y = rect.top + rect.height / 2;
+      lastTone = performance.now();
+      if (!centre) {
+        const rect = el.getBoundingClientRect();
+        centre = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+      }
+      const { x, y } = centre;
       for (const node of document.elementsFromPoint(x, y)) {
         // The indicator takes pointer events now, so skip its own layers.
         if (el.contains(node)) continue;
@@ -43,9 +49,13 @@ export default function ScrollIndicator() {
 
     const maxScroll = () => document.documentElement.scrollHeight - window.innerHeight;
 
+    // Hit-testing the page means a full layout, so while scrolling the tone
+    // is checked a few times a second, not every frame: it only changes at a
+    // section's edge, and the interval below catches anything missed.
+    const TONE_EVERY_MS = 150;
     const paint = () => {
       frame = 0;
-      tone();
+      if (performance.now() - lastTone >= TONE_EVERY_MS) tone();
       const max = maxScroll();
       const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
       // The pill travels the free length of the track, never past its ends.
@@ -92,14 +102,15 @@ export default function ScrollIndicator() {
     // the pill can load light-on-light and stay invisible until a scroll.
     const toneCheck = window.setInterval(tone, 250);
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", paint, { passive: true });
+    const onResize = () => { centre = null; tone(); paint(); };
+    window.addEventListener("resize", onResize, { passive: true });
     el.addEventListener("pointerdown", onDown);
     el.addEventListener("pointermove", onMove);
     el.addEventListener("pointerup", onUp);
     el.addEventListener("pointercancel", onUp);
     return () => {
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", paint);
+      window.removeEventListener("resize", onResize);
       el.removeEventListener("pointerdown", onDown);
       el.removeEventListener("pointermove", onMove);
       el.removeEventListener("pointerup", onUp);

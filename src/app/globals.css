@@ -231,9 +231,16 @@
 }
 
 /* While the site loader is up (set by RouteTransition), CSS intros wait with
-   the GSAP ones, so every entrance plays after the reveal, not under it. */
-html[data-site-loading] *,
-html[data-site-loading] *::before,
-html[data-site-loading] *::after {
+   the GSAP ones, so every entrance plays after the reveal, not under it.
+   Only the entrances are named here (the hero failsafes below, and the
+   page entrances in their own modules: Blog .card, Industries .ringWord,
+   Careers .role). A blanket "html[data-site-loading] *" would make the
+   loader's release restyle every element on the page in one frame, a
+   visible hitch on weak CPUs right as the page appears. Endless loops
+   (marquees, drifts, pulses) don't need holding. A new CSS entrance that
+   must wait for the reveal adds its own
+   :global(html[data-site-loading]) .x { animation-play-state: paused } */
+html[data-site-loading] .hero-word[data-morph="pending"] .hero-char,
+html[data-site-loading] [data-hero-foot][data-foot="pending"] :is([data-meta-part], [data-meta-slash], [data-hero-cta], [data-hero-source]) {
   animation-play-state: paused !important;
 }

@@ -38,6 +38,14 @@
   opacity: 1;
 }
 
+/* Fully closed, the panel's contents (every letter of every row is its own
+   element: most of the page's elements) are skipped by style, layout and paint,
+   so the page's load and every page-wide restyle skip them too. SiteMenu sets
+   data-awake for as long as the panel is open or animating. */
+.panelShell:not([data-awake]) .panel {
+  content-visibility: hidden;
+}
+
 .panel {
   display: flex;
   width: 100%;

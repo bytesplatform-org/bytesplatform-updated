@@ -103,6 +103,14 @@ export default function SiteMenu({ open, onClose, onOpened, onClosed }: SiteMenu
     const visible = { opacity: 1, transform: "translateY(0)" };
     let cancelled = false;
 
+    if (open && !("awake" in panel.dataset)) {
+      // Wake the skipped contents and let them take their closed styles first,
+      // so the links' staggered entrance has a state to transition from.
+      panel.dataset.awake = "";
+      panel.dataset.open = "false";
+      void panel.offsetWidth;
+      panel.dataset.open = "true";
+    }
     panel.dataset.closing = String(!open);
     panel.style.visibility = "visible";
     panel.style.pointerEvents = open ? "auto" : "none";
@@ -132,6 +140,7 @@ export default function SiteMenu({ open, onClose, onOpened, onClosed }: SiteMenu
       } else {
         panel.style.visibility = "hidden";
         delete panel.dataset.closing;
+        delete panel.dataset.awake;
         setOpenGroup(null);
         onClosed();
       }

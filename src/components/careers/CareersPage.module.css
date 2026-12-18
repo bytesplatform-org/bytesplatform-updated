@@ -357,3 +357,6 @@
 @media (prefers-reduced-motion: reduce) {
   .role { animation: none; }
 }
+
+/* Waits for the site loader's reveal (see globals.css). */
+:global(html[data-site-loading]) .role { animation-play-state: paused; }

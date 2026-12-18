@@ -1,4 +1,13 @@
 .services-section { isolation: isolate; }
+/* The card surface's own animated values. Registered as non-inherited so a
+   change (every frame of the entrance scrub, every pointer move) restyles the
+   surface alone, not every element inside its illustration. Initial values
+   match the var() fallbacks below. */
+@property --entry-y { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --entry-scale { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --entry-opacity { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --hover-x { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --hover-y { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 /* Card internals are authored at a 1000px card; --cu is one of those px at the current card size. */
 /* --ring-k (set from the card count) widens the ring and its perspective together, so the front card keeps its size. */
 .services-stage { transform-origin: 50% 50%; --ring-focal: calc(max(600px, 70vw) * var(--ring-k, 1)); --ring-radius: calc(max(600px, 70vw) * var(--ring-k, 1)); --card-width: min(1000px, 76vw, 125svh); --cu: calc(var(--card-width) / 1000); --cam-x: var(--cu); --cam-y: var(--cu); --cam-z: var(--cu); }

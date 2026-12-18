@@ -11,6 +11,7 @@ import GoogleSourceButton from "@/components/ui/GoogleSourceButton";
 
 import { prefersReducedMotion, fontsReady, introsReady } from "@/lib/animation/prefs";
 import { mountScroll } from "@/lib/animation/scroll";
+import { isIntroWebGLReady } from "@/lib/introWebGLReadiness";
 
 export default function Hero() {
   const root = useRef<HTMLDivElement>(null);
@@ -74,6 +75,10 @@ export default function Hero() {
 
     function needsSimpleReveal() {
       if (window.matchMedia("(max-width: 639px), (hover: none) and (pointer: coarse)").matches) return true;
+      // The intro's renderer already proved WebGL 2 works. A throwaway probe
+      // context here costs a full GL context creation (~70 ms on a weak CPU)
+      // on the very frame the loader opens, so only probe when it hasn't.
+      if (isIntroWebGLReady()) return false;
       // Three.js requires WebGL 2. Release this capability probe immediately.
       try {
         const probe = document.createElement("canvas").getContext("webgl2");

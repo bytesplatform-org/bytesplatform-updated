@@ -178,6 +178,7 @@ export default function IntroExperience() {
     let workVisible = false;
     let workInteractive = false;
     let workScene: ReturnType<typeof createRootCardsScene> | null = null;
+    let workWarmScheduled = false;
     let workTrigger: ScrollTrigger | null = null;
     const pointer = { x: 0, y: 0, has: false };
     // While the site loader/page transition is up, the pointer isn't tracked
@@ -287,27 +288,36 @@ export default function IntroExperience() {
     window.addEventListener("resize", measure, { passive: true });
 
     let workCancelled = false;
-    void document.fonts.load("600 84px Rajdhani").catch(() => {}).then(() => {
-      if (disposed || workCancelled) return;
-      try {
-        workScene = createRootCardsScene(canvas, renderer);
-      } catch {
-        return;
-      }
-      workScene.resize(Math.max(1, window.innerWidth), Math.max(1, window.innerHeight));
-      workTrigger = ScrollTrigger.create({
-        trigger: work,
-        pin: true,
-        start: "top top",
-        end: () => `+=${Math.round(window.innerHeight * WORK_SCROLL_SCREENS * workSlowdown())}`,
-        invalidateOnRefresh: true,
-        scrub: true,
-        onUpdate: self => workScene?.setProgress(workCameraProgress(self.progress)),
-      });
-      workScene.setProgress(workCameraProgress(workTrigger.progress));
-      workScene.setVisible(false);
-      ScrollTrigger.refresh();
+    // Work's pin is part of the page's layout, so it exists from the start and
+    // the first refresh (ServicesSection's, on the next frame) includes it.
+    workTrigger = ScrollTrigger.create({
+      trigger: work,
+      pin: true,
+      start: "top top",
+      end: () => `+=${Math.round(window.innerHeight * WORK_SCROLL_SCREENS * workSlowdown())}`,
+      invalidateOnRefresh: true,
+      scrub: true,
+      onUpdate: self => workScene?.setProgress(workCameraProgress(self.progress)),
     });
+    // Its 3D scene is far below the fold and costly to build, so it is built in
+    // idle time once the loader is gone (see tick), not while the loader counts.
+    let workBuildStarted = false;
+    let workBuildScheduled = false;
+    const buildWork = () => {
+      if (workBuildStarted || disposed) return;
+      workBuildStarted = true;
+      void document.fonts.load("600 84px Rajdhani").catch(() => {}).then(() => {
+        if (disposed || workCancelled) return;
+        try {
+          workScene = createRootCardsScene(canvas, renderer);
+        } catch {
+          return;
+        }
+        workScene.resize(Math.max(1, window.innerWidth), Math.max(1, window.innerHeight));
+        workScene.setProgress(workCameraProgress(workTrigger?.progress ?? 0));
+        workScene.setVisible(workVisible && !document.hidden, workInteractive && !document.hidden);
+      });
+    };
 
     if (!reduced && !touchOnly) void createFloatingCards(loading.signal).then(loaded => {
       if (!loaded) return;
@@ -320,6 +330,25 @@ export default function IntroExperience() {
 
     const tick = (time: number, elapsed: number) => {
       if (disposed || document.hidden) return;
+      // Work's scene is built, then its images and shaders made ready, in idle
+      // time once the loader is gone, instead of while the loader counts or
+      // all at once on the frame the dive lands. Heading for Work before then
+      // builds it straight away.
+      if (!workBuildStarted) {
+        const nearWork = workTrigger && window.scrollY > workTrigger.start - window.innerHeight * 3;
+        if (nearWork) buildWork();
+        else if (!workBuildScheduled && !loaderActive && !inTransition()) {
+          workBuildScheduled = true;
+          if ("requestIdleCallback" in window) requestIdleCallback(buildWork, { timeout: 3000 });
+          else setTimeout(buildWork, 500);
+        }
+      }
+      if (workScene && !workWarmScheduled && !loaderActive && !inTransition()) {
+        workWarmScheduled = true;
+        const warm = () => { if (!disposed) workScene?.warmUp(); };
+        if ("requestIdleCallback" in window) requestIdleCallback(warm, { timeout: 4000 });
+        else setTimeout(warm, 1000);
+      }
       const { bounds, stage, heroRect, studioRect, servicesRect, servicesHandoffRect, workRect, startRect, endRect } = frozenLayout ?? measureLayout();
       // A shared full-screen canvas cannot use intersection preloading here:
       // drawing Work even one frame early replaces the still-visible Services

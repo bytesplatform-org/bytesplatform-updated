@@ -89,6 +89,10 @@ type Geometry = {
   target: { x: number; y: number };
   /** Zoom at which the dot alone covers the whole viewport. */
   maxZoom: number;
+  /** Distance from the dot's centre to the nearest letter, before zoom. */
+  lettersAway: number;
+  /** The white the cutout washes with (read once, not every frame). */
+  wash: string;
 };
 
 export default function RouteTransition() {
@@ -151,6 +155,13 @@ export default function RouteTransition() {
       const baseline = probe!.getBoundingClientRect().bottom;
       const box = dot!.getBoundingClientRect();
       const radius = Math.max(1, box.width / 2);
+      const letters = word!.getBoundingClientRect();
+      const cx = box.left + radius;
+      const cy = box.top + box.height / 2;
+      const away = Math.hypot(
+        Math.max(letters.left - cx, 0, cx - letters.right),
+        Math.max(letters.top - cy, 0, cy - letters.bottom),
+      );
       return {
         font,
         spacing,
@@ -160,6 +171,8 @@ export default function RouteTransition() {
         target: { x: box.left + radius, y: box.top + box.height / 2 },
         // The camera ends centred on the dot, so its disc has to reach the corners.
         maxZoom: (Math.hypot(width, height) / 2 / radius) * 1.08,
+        lettersAway: away,
+        wash: getComputedStyle(overlay!).color,
       };
     }
 
@@ -176,7 +189,7 @@ export default function RouteTransition() {
     /** One frame of the flight: black, with the word cut out as a window. */
     function draw(amount: number) {
       if (!geometry) return;
-      const { font, spacing, x, baseline, dot: d, target, maxZoom } = geometry;
+      const { font, spacing, x, baseline, dot: d, target, maxZoom, lettersAway, wash: washColor } = geometry;
       // Log-space zoom: a slow push at first, then a rush into the dot.
       const zoom = maxZoom ** (amount ** 2.3);
       const tilt = TILT * smooth(amount);
@@ -190,8 +203,12 @@ export default function RouteTransition() {
       // back into the word (and, opening, clearing as it grows).
       const wash = 1 - smooth(clamp01((amount - 0.2) / 0.6));
 
+      // The dot lands inside the screen, so once the nearest letter is more
+      // than a screen diagonal from it the letters are all off screen: skip
+      // the (huge, re-rasterised) glyphs and draw the dot alone.
+      const lettersVisible = lettersAway * zoom < Math.hypot(width, height);
       const word = () => {
-        ctx!.fillText("Bytes", x, baseline);
+        if (lettersVisible) ctx!.fillText("Bytes", x, baseline);
         ctx!.beginPath();
         ctx!.arc(d.x, d.y, d.r, 0, Math.PI * 2);
         ctx!.fill();
@@ -216,7 +233,7 @@ export default function RouteTransition() {
       if (wash > 0) {
         ctx!.globalCompositeOperation = "source-over";
         ctx!.globalAlpha = wash;
-        ctx!.fillStyle = getComputedStyle(overlay!).color;
+        ctx!.fillStyle = washColor;
         word();
       }
     }
@@ -266,8 +283,10 @@ export default function RouteTransition() {
         counter!.style.opacity = "0";
         unlockInput?.();
         unlockInput = null;
-        // Only now, with the page fully on screen, do its intros play.
-        playIntros();
+        // Only now, with the page fully on screen, do its intros play: one
+        // frame later, so releasing them (a full restyle plus every intro
+        // starting) lands after the open page has painted, not before it.
+        frame = requestAnimationFrame(() => { if (!disposed) playIntros(); });
       });
     }
 
