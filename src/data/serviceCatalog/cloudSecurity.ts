@@ -167,6 +167,7 @@ export const cloudSecurityServices = {
       { q: "Do we need to rewrite our legacy application?", a: "Not always. Some applications can be moved and improved step by step. We assess the codebase and recommend the least disruptive path that still meets your goals." },
       { q: "Can you integrate with the software we already use?", a: "Yes. We connect most business platforms that offer APIs, and build custom connectors or middleware where they don't." },
       { q: "Will we own the code?", a: "Yes. The code, infrastructure definitions and documentation belong to you, so your team or any partner can work on them later." },
+      { q: "How is this different from your web and app development services?", a: "This service is about the systems behind the screen: cloud-native backends, APIs, integrations and modernizing older applications. If you need a customer-facing product on web and phone, see web and mobile apps. For a website or online store, see web development." },
     ],
     cta: {
       heading: "Ready to build for the cloud",

@@ -279,6 +279,7 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
       { q: "Native or cross-platform?", a: "Cross-platform suits most business apps and saves time and cost. Native is worth it for heavy graphics, complex device features or the very best performance." },
       { q: "Do you publish apps to the App Store and Google Play?", a: "Yes. We handle store listings, submission and review, and ship updates after launch." },
       { q: "Will you maintain the app after launch?", a: "Yes. We offer ongoing maintenance covering OS updates, security patches, bug fixes and new features." },
+      { q: "How is this different from your web development and mobile app services?", a: "Choose this service when one product has to work on both web and phone, sharing one design system and one backend. If you only need a website or online store, our web development service is the better fit. If you only need an iOS or Android app, see mobile app development. For a subscription product with accounts and billing, see SaaS product development." },
     ],
     cta: {
       heading: "Ready to build your app",
@@ -608,6 +609,7 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
       { q: "What types of websites can you create?", a: "Business sites, e-commerce stores, blogs, portfolios and more, on WordPress, Shopify, or fully custom full-stack builds, depending on your requirements." },
       { q: "Will my website be mobile-friendly?", a: "Absolutely. Every website we build is responsive and works smoothly across smartphones, tablets and desktops." },
       { q: "Where is Bytes Platform located?", a: "Our office is at 2809 Joshua Street in Denton, Texas, part of the Dallas-Fort Worth area. We take on web development projects for businesses in Denton, across North Texas and throughout the United States." },
+      { q: "Is this the right service for a web app or a mobile app?", a: "This service is for websites and online stores, including custom builds. If you need one product that people use on both web and phone, see web and mobile apps. For an iOS or Android app on its own, see mobile app development. For backend systems, integrations or modernizing older software, see cloud application development." },
     ],
     cta: {
       heading: "Ready to transform your digital presence",
@@ -725,6 +727,7 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
       { q: "How do you ensure my app is secure?", a: "We follow security best practices, including data encryption, secure login and regular vulnerability testing." },
       { q: "Do you offer app maintenance and updates?", a: "Yes. We provide ongoing maintenance with new features, security patches and performance improvements." },
       { q: "Where is Bytes Platform located?", a: "Our office is at 2809 Joshua Street in Denton, Texas, part of the Dallas-Fort Worth area. We take on mobile app projects for businesses in Denton, across North Texas and throughout the United States." },
+      { q: "What if I need a web app as well as a mobile app?", a: "This service covers iOS and Android apps on their own. If the same product also needs a web version, our web and mobile apps service builds both on one shared backend and design system. For a company website or online store, see web development." },
     ],
     cta: {
       heading: "Ready to elevate your mobile presence",

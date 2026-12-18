@@ -663,12 +663,17 @@ export const pageLinks: Record<string, Record<string, InlineLink[]>> = {
   "/services/e-invoicing-integration": {
     "faqs.2": [{ anchor: "UAE e-invoicing", href: "/e-invoicing" }],
   },
+  "/services/web": {
+    "faqs.5": [{ anchor: "web and mobile apps", href: "/services/web-mobile-app-development" }, { anchor: "mobile app development", href: "/services/app" }, { anchor: "cloud application development", href: "/services/cloud-application-development" }],
+  },
   "/services/web-mobile-app-development": {
     "offer.items.1": [{ anchor: "iOS and Android", href: "/services/app" }],
     "faqs.3": [{ anchor: "ongoing maintenance", href: "/services/managed-services" }],
+    "faqs.4": [{ anchor: "web development", href: "/services/web" }, { anchor: "mobile app development", href: "/services/app" }, { anchor: "SaaS product development", href: "/services/saas-product-development" }],
   },
   "/services/app": {
     "highlights.items.2": [{ anchor: "Ongoing maintenance", href: "/services/managed-services" }],
+    "faqs.5": [{ anchor: "web and mobile apps", href: "/services/web-mobile-app-development" }, { anchor: "web development", href: "/services/web" }],
   },
   "/services/advanced-services": {
     "offer.items.0": [{ anchor: "Legacy systems", href: "/services/data-modernization" }],
@@ -686,6 +691,7 @@ export const pageLinks: Record<string, Record<string, InlineLink[]>> = {
   "/services/cloud-application-development": {
     "offer.items.2": [{ anchor: "infrastructure", href: "/services/digital-infrastructure" }],
     "faqs.0": [{ anchor: "cloud infrastructure", href: "/services/cloud-operations-migration" }],
+    "faqs.4": [{ anchor: "web and mobile apps", href: "/services/web-mobile-app-development" }, { anchor: "web development", href: "/services/web" }],
   },
   "/products/byte-bots": {
     "offer.items.2": [{ anchor: "real-time dashboards", href: "/services/advanced-analytics" }],
