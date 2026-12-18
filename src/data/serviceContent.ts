@@ -610,6 +610,10 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
       { q: "Will my website be mobile-friendly?", a: "Absolutely. Every website we build is responsive and works smoothly across smartphones, tablets and desktops." },
       { q: "Where is Bytes Platform located?", a: "Our office is at 2809 Joshua Street in Denton, Texas, part of the Dallas-Fort Worth area. We take on web development projects for businesses in Denton, across North Texas and throughout the United States." },
       { q: "Is this the right service for a web app or a mobile app?", a: "This service is for websites and online stores, including custom builds. If you need one product that people use on both web and phone, see web and mobile apps. For an iOS or Android app on its own, see mobile app development. For backend systems, integrations or modernizing older software, see cloud application development." },
+      { q: "Can you redesign or modernize an existing website?", a: "Yes. We can rebuild an outdated website on WordPress, Shopify or custom code, or add new features and integrations to the site you already have." },
+      { q: "Do you build e-commerce websites?", a: "Yes. We build Shopify stores with custom themes, payment gateway integrations and optimized checkout flows, and WooCommerce storefronts on WordPress. For B2B ordering portals and marketplaces, see digital commerce." },
+      { q: "Which content management system (CMS) should my website use?", a: "It depends on who updates the site and what it has to do. WordPress suits content-heavy business websites, Shopify suits online stores, and Webflow or a custom build suits sites with unusual design or functionality. We recommend one after discovery." },
+      { q: "Do you maintain websites after launch?", a: "Yes. Website maintenance and support covers monitoring, regular updates and new features based on how visitors use the site." },
     ],
     cta: {
       heading: "Ready to transform your digital presence",
@@ -773,6 +777,10 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
       { q: "How do you create a marketing strategy for my business?", a: "We start with your business goals, target audience and competitors, then build a marketing plan that fits your needs." },
       { q: "How long will it take to see results?", a: "Paid campaigns can show results within a few weeks; organic growth efforts usually take a few months." },
       { q: "Where is Bytes Platform located?", a: "Our office is at 2809 Joshua Street in Denton, Texas, part of the Dallas-Fort Worth area. We take on digital marketing projects for businesses in Denton, across North Texas and throughout the United States." },
+      { q: "Which advertising platforms do you manage?", a: "We manage paid campaigns on Google Ads and Microsoft Ads (Bing), plus LinkedIn and YouTube, and run social media campaigns on Facebook, Instagram and LinkedIn." },
+      { q: "Do you offer SEO as part of digital marketing?", a: "SEO is a separate service with its own weekly reporting. The two work well together: ads bring immediate reach, while SEO builds traffic that doesn't depend on ad spend. See our SEO services." },
+      { q: "Is digital marketing better for lead generation or brand awareness?", a: "It does both, and the campaign is built differently for each. Paid search with conversion tracking suits lead generation, where every enquiry is counted. Social content and short-form video suit brand awareness, where reach and engagement matter." },
+      { q: "Do you create the content, or do we?", a: "We create it. Posts, stories, reels and ad creative are made by our team and planned in a content calendar." },
     ],
     cta: {
       heading: "Ready to grow your audience",
