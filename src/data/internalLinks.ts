@@ -665,6 +665,10 @@ export const pageLinks: Record<string, Record<string, InlineLink[]>> = {
   },
   "/services/web": {
     "faqs.5": [{ anchor: "web and mobile apps", href: "/services/web-mobile-app-development" }, { anchor: "mobile app development", href: "/services/app" }, { anchor: "cloud application development", href: "/services/cloud-application-development" }],
+    "faqs.7": [{ anchor: "digital commerce", href: "/services/digital-commerce" }],
+  },
+  "/services/marketing": {
+    "faqs.6": [{ anchor: "SEO services", href: "/services/seo" }],
   },
   "/services/web-mobile-app-development": {
     "offer.items.1": [{ anchor: "iOS and Android", href: "/services/app" }],
