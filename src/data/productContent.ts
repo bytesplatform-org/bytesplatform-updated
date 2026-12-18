@@ -11,7 +11,7 @@ export const productContent: Record<ProductSlug, ServiceContent> = {
   "byte-bots": {
     slug: "byte-bots",
     meta: {
-      title: "AI Chatbot for Customer Support & Leads | Byte Bots",
+      title: "Byte Bots: AI Chatbot for Customer Support & Leads",
       description:
         "Byte Bots is an AI chatbot for customer support and lead generation, trained on your data and plugged into your CRM and website. Book a free demo today.",
     },
@@ -69,7 +69,7 @@ export const productContent: Record<ProductSlug, ServiceContent> = {
   "byte-suites": {
     slug: "byte-suites",
     meta: {
-      title: "CRM Software for Small Business | Byte Suites",
+      title: "Byte Suites: CRM Software for Small Business",
       description:
         "Byte Suites is custom CRM software for small business: lead management, AI assistant, invoicing and scheduling in one platform. Book your onboarding call.",
     },
