@@ -1,7 +1,7 @@
 /** About page copy, adapted from https://bytesplatform.com/about. */
 export const about = {
   intro:
-    "We're a passionate team of innovators, designers, and developers dedicated to crafting exceptional digital experiences that drive meaningful change.",
+    "We're a team of designers and developers in Denton, Texas, building websites, apps, CRM platforms and automation for clients across the US.",
   statement:
     "Your full-spectrum digital transformation partner, engineering tomorrow's most profitable brands with solutions that scale.",
   story: {

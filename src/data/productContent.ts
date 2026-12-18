@@ -18,7 +18,7 @@ export const productContent: Record<ProductSlug, ServiceContent> = {
     hero: {
       title: ["Byte Bots"],
       intro:
-        "The future of conversation, powered by AI. Custom chatbots trained on your own business data. They answer accurately in your brand's voice, qualify leads and support customers around the clock.",
+        "Byte Bots are custom AI chatbots trained on your own business data. They answer accurately in your brand's voice, qualify leads and support customers around the clock.",
     },
     statement: "Every conversation is a chance to sell, support and learn. Byte Bots make sure none of them are wasted.",
     action: "Book a consultation",
@@ -77,7 +77,7 @@ export const productContent: Record<ProductSlug, ServiceContent> = {
     hero: {
       title: ["Byte Suites"],
       intro:
-        "The future of CRM. One connected platform for leads, communication, billing and analytics, with an AI assistant built in, and room to grow into a full ERP.",
+        "Byte Suites is one connected CRM platform for leads, communication, billing and analytics, with an AI assistant built in and room to grow into a full ERP.",
     },
     statement: "Stop stitching tools together. Run customers, sales and operations from one place, built for the way you work.",
     action: "Book a consultation",
