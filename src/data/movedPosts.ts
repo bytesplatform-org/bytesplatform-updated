@@ -18,10 +18,16 @@ export const renamedPosts: Record<string, string> = {
   "how-to-build-an-augmented-reality-app-in-2025": "augmented-reality-app",
   "top-5-mobile-app-development-trends-2026": "mobile-app-development-trends",
   "8-seo-trends-for-2026": "seo-trends",
+  "7-digital-marketing-trends-in-2026": "digital-marketing-trends",
 };
 
 export const retiredPosts: Record<string, string> = {
   "what-is-omnichannel-marketing": "what-is-omni-channel-marketing",
   "top-mobile-app-development-trends-2025": "mobile-app-development-trends",
   "how-ai-is-changing-seo": "how-does-ai-impact-seo-strategies",
+  "artificial-intelligence-transforming-search-optimization": "how-does-ai-impact-seo-strategies",
+  "what-ai-means-for-seo-in-2026": "how-does-ai-impact-seo-strategies",
+  "predictions-future-ai-search-2026": "seo-trends",
+  "ai-cant-replace-humans-in-seo": "why-you-need-more-than-ai-to-still-win-at-seo",
+  "8-top-digital-marketing-trends-2026": "digital-marketing-trends",
 };
