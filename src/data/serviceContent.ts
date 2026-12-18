@@ -523,9 +523,9 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
   web: {
     slug: "web",
     meta: {
-      title: "Web Development Company | Custom Web Development Services",
+      title: "Web Development Company in Denton, TX | Custom Websites",
       description:
-        "Web development services from a US web development company: fast, SEO-ready websites, custom web apps and Shopify stores. Get a free quote today.",
+        "Web development company in Denton, Texas, building fast, SEO-ready websites, custom web apps and Shopify stores for US businesses. Get a free quote.",
     },
     hero: {
       title: ["Web", "development"],
@@ -607,6 +607,7 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
       { q: "How long does it take to build a website?", a: "It depends on the complexity and features involved. A standard website can be ready quickly, while larger custom projects take longer. We give you a clear timeline after discovery." },
       { q: "What types of websites can you create?", a: "Business sites, e-commerce stores, blogs, portfolios and more, on WordPress, Shopify, or fully custom full-stack builds, depending on your requirements." },
       { q: "Will my website be mobile-friendly?", a: "Absolutely. Every website we build is responsive and works smoothly across smartphones, tablets and desktops." },
+      { q: "Where is Bytes Platform located?", a: "Our office is at 2809 Joshua Street in Denton, Texas, part of the Dallas-Fort Worth area. We take on web development projects for businesses in Denton, across North Texas and throughout the United States." },
     ],
     cta: {
       heading: "Ready to transform your digital presence",
@@ -617,9 +618,9 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
   seo: {
     slug: "seo",
     meta: {
-      title: "SEO Services | Technical, Content & AI SEO Agency",
+      title: "SEO Services in Denton, TX | Technical, Content & AI SEO",
       description:
-        "SEO services that grow organic traffic: technical SEO, content, link building and AI search optimization with weekly reporting. Request a free SEO audit.",
+        "SEO services from a Denton, Texas agency: technical SEO, content, link building and AI search optimization with weekly reporting. Request a free SEO audit.",
     },
     hero: {
       title: ["Search engine", "optimization"],
@@ -663,6 +664,7 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
       { q: "Do I need to do anything to my website for SEO?", a: "We audit your site and optimize content, keywords and structure. You may need to approve some updates, but we handle the technical work." },
       { q: "Do you offer local SEO services?", a: "Yes. Local SEO helps your business rank in nearby searches and attract customers in your area." },
       { q: "Will SEO work for any type of business?", a: "SEO benefits businesses of every size and industry, from local stores to e-commerce platforms and service providers." },
+      { q: "Where is Bytes Platform located?", a: "Our office is at 2809 Joshua Street in Denton, Texas, part of the Dallas-Fort Worth area. We take on SEO projects for businesses in Denton, across North Texas and throughout the United States." },
     ],
     cta: {
       heading: "Ready to let search bring you business",
@@ -673,9 +675,9 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
   app: {
     slug: "app",
     meta: {
-      title: "Mobile App Development Company | iOS & Android App Services",
+      title: "Mobile App Development Company in Denton, TX | iOS & Android",
       description:
-        "Mobile app development services for iOS and Android from a US mobile app development company: UX, build, launch and support. Start your app project today.",
+        "Mobile app development company in Denton, Texas: iOS and Android apps from UX and build to launch and support, for clients across the US. Start your app.",
     },
     hero: {
       title: ["Mobile", "apps"],
@@ -722,6 +724,7 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
       { q: "How long does it take to develop an app?", a: "Anywhere from a few weeks to several months, depending on features, design and the platforms involved." },
       { q: "How do you ensure my app is secure?", a: "We follow security best practices, including data encryption, secure login and regular vulnerability testing." },
       { q: "Do you offer app maintenance and updates?", a: "Yes. We provide ongoing maintenance with new features, security patches and performance improvements." },
+      { q: "Where is Bytes Platform located?", a: "Our office is at 2809 Joshua Street in Denton, Texas, part of the Dallas-Fort Worth area. We take on mobile app projects for businesses in Denton, across North Texas and throughout the United States." },
     ],
     cta: {
       heading: "Ready to elevate your mobile presence",
@@ -732,9 +735,9 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
   marketing: {
     slug: "marketing",
     meta: {
-      title: "Digital Marketing Services | Social, PPC & Content Agency",
+      title: "Digital Marketing Agency in Denton, TX | Social & PPC",
       description:
-        "Digital marketing services: social media marketing, PPC management and full-funnel tracking from a Texas-based agency serving the US. Grow your reach now.",
+        "Digital marketing agency in Denton, Texas, serving the US: social media marketing, PPC management and full-funnel tracking. Plan your next campaign.",
     },
     hero: {
       title: ["Digital", "marketing"],
@@ -766,6 +769,7 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
       { q: "How do you track the success of marketing campaigns?", a: "We track website traffic, conversions, social engagement and other metrics with analytics tools to measure what's working." },
       { q: "How do you create a marketing strategy for my business?", a: "We start with your business goals, target audience and competitors, then build a marketing plan that fits your needs." },
       { q: "How long will it take to see results?", a: "Paid campaigns can show results within a few weeks; organic growth efforts usually take a few months." },
+      { q: "Where is Bytes Platform located?", a: "Our office is at 2809 Joshua Street in Denton, Texas, part of the Dallas-Fort Worth area. We take on digital marketing projects for businesses in Denton, across North Texas and throughout the United States." },
     ],
     cta: {
       heading: "Ready to grow your audience",
