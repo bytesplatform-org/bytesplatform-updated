@@ -30,8 +30,12 @@ const HOLD_MS = 350;
 const COUNTER_AFTER_MS = 500;
 /** Set while leaving a page, so the next one skips the full count. */
 const TRANSITION_KEY = "bp:page-transition";
+/** When the loader last played (localStorage, shared by every tab). */
+const SEEN_KEY = "bp:loader-seen";
+/** A visit within this long of the last one counts as the same session. */
+const SEEN_FOR_MS = 30 * 60 * 1000;
 /** Once shown, the counter's run from 000 toward 100. */
-const COUNT_MS = 900;
+const COUNT_MS = 500;
 /** Give up waiting on slow assets; the page is usable well before this. */
 const MAX_LOAD_MS = 6000;
 const TILT = 9 * (Math.PI / 180);
@@ -279,6 +283,9 @@ export default function RouteTransition() {
         if (counterShown) counter!.style.opacity = String(1 - clamp01(t / 0.2));
       }, () => {
         setState("open");
+        // Stamped once the reveal has played (not on mount), so a refresh
+        // mid-count still gets the full count, and so does React's dev remount.
+        try { localStorage.setItem(SEEN_KEY, String(Date.now())); } catch {}
         counterShown = false;
         counter!.style.opacity = "0";
         unlockInput?.();
@@ -410,11 +417,19 @@ export default function RouteTransition() {
     height = window.innerHeight;
     resize();
     let arrived = false;
+    let seen = false;
     try {
       arrived = sessionStorage.getItem(TRANSITION_KEY) === "1";
       sessionStorage.removeItem(TRANSITION_KEY);
     } catch {}
-    load(!arrived);
+    try {
+      // A visitor who sat through the count in the last half hour (a
+      // refresh, another tab, a link typed in) gets the short version: the
+      // word for a beat, the counter only if the page is really still loading.
+      const last = Number(localStorage.getItem(SEEN_KEY));
+      seen = last > 0 && Date.now() - last < SEEN_FOR_MS;
+    } catch {}
+    load(!arrived && !seen);
     window.addEventListener("resize", resize);
     window.addEventListener("pageshow", onPageShow);
     document.addEventListener("click", onClick, true);
