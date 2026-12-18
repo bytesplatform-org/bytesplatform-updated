@@ -19,6 +19,20 @@ export const renamedPosts: Record<string, string> = {
   "top-5-mobile-app-development-trends-2026": "mobile-app-development-trends",
   "8-seo-trends-for-2026": "seo-trends",
   "7-digital-marketing-trends-in-2026": "digital-marketing-trends",
+  "what-is-api-first-development-2026-guide": "api-first-development",
+  "what-are-the-7-cs-of-website-design-in-2026": "7-cs-of-website-design",
+  "biggest-marketing-problem-2026-guide": "biggest-marketing-problem",
+  "website-development-roadmap-in-2026-guide": "website-development-roadmap",
+  "why-choose-flutter-for-mobile-app-development-in-2026": "flutter-for-mobile-app-development",
+  "why-website-speed-matters-more-than-ever-in-2026": "why-website-speed-matters",
+  "seo-vs-geo-what-matters-in-2026": "seo-vs-geo",
+  "why-invest-in-ai-app-development-in-2026": "ai-app-development",
+  "how-to-optimize-for-voice-seo-search-in-2026": "voice-search-seo",
+  "how-marketers-are-spending-in-2026": "how-marketers-are-spending",
+  "8-top-web-development-trends-in-2026": "web-development-trends",
+  "best-wordpress-plugins-small-business-websites-2026": "wordpress-plugins-small-business",
+  "digital-marketing-roi-measuring-success-2026": "measuring-digital-marketing-roi",
+  "ai-in-app-development-statistics-2026": "ai-in-app-development-statistics",
 };
 
 export const retiredPosts: Record<string, string> = {

@@ -1,6 +1,7 @@
 import staticPosts from "@/data/staticPosts.json";
 import { relatedPosts } from "@/data/internalLinks";
 import { renamedPosts, retiredPosts } from "@/data/movedPosts";
+import { metadataOnlyEdits } from "@/data/metadataOnlyEdits";
 import type { PortableBlock, Post, PostSummary } from "./blogFormat";
 
 export * from "./blogFormat";
@@ -48,6 +49,16 @@ const currentSlug = (slug: string) => renamedPosts[cleanSlug(slug)] ?? cleanSlug
 /** The slug a renamed post may still have in Sanity, if any. */
 const formerSlug = (slug: string) => Object.keys(renamedPosts).find((old) => renamedPosts[old] === slug);
 
+/** Sanity's _updatedAt, unless that save only touched metadata (src/data/metadataOnlyEdits.ts). */
+const contentUpdate = (slug: string, updated?: string) => {
+  if (!updated) return undefined;
+  const at = Date.parse(updated);
+  const metadataOnly = metadataOnlyEdits.some(
+    (edit) => at >= Date.parse(edit.from) && at < Date.parse(edit.to) && !edit.rewritten.includes(cleanSlug(slug)),
+  );
+  return metadataOnly ? undefined : updated;
+};
+
 type SanitySummary = { title: string; slug: string; excerpt?: string; category?: string; publishedAt: string; updated?: string; image?: string; imageAlt?: string };
 
 const fromSanity = (post: SanitySummary): PostSummary => ({
@@ -56,7 +67,7 @@ const fromSanity = (post: SanitySummary): PostSummary => ({
   excerpt: post.excerpt ?? "",
   category: post.category ?? "",
   date: post.publishedAt,
-  updated: post.updated,
+  updated: contentUpdate(post.slug, post.updated),
   image: post.image ?? "",
   imageAlt: post.imageAlt?.trim() || undefined,
 });
@@ -68,6 +79,7 @@ const fromStatic = (post: (typeof staticPosts)[number]): PostSummary => ({
   category: post.category,
   date: post.date,
   image: post.image,
+  imageAlt: post.imageAlt,
 });
 
 /** Every published post, newest first. */
