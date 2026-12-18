@@ -2,14 +2,14 @@ import type { ServiceSlug } from "./services";
 
 /** Industries page copy, adapted from https://bytesplatform.com/industries. */
 export const industries = {
-  intro: "We deliver cutting-edge solutions across diverse industries, transforming businesses with innovative technology.",
+  intro: "We build software for four sectors with strict rules: government contracting, retail, banking and finance, and healthcare.",
   chapterIntro: "Four sectors, each with its own rules. We build secure, scalable technology that works within them.",
   sectors: [
     {
       slug: "government",
       name: "Federal government contractors",
       word: "Government",
-      intro: "Innovative digital solutions tailored specifically for federal and state government contractors.",
+      intro: "Secure, compliant websites, portals and automation for federal and state government contractors and the agencies they serve.",
       points: [
         "Delivering secure, compliant technology for federal and state agencies",
         "Supporting digital modernization initiatives across public services",
@@ -22,7 +22,7 @@ export const industries = {
       slug: "retail",
       name: "Retail",
       word: "Retail",
-      intro: "Comprehensive retail solutions that boost sales and elevate the customer experience.",
+      intro: "Online stores, customer data and marketing for retailers selling across more than one channel, with inventory and supply chain kept in view.",
       points: [
         "Driving omnichannel retail strategies for better customer experiences",
         "Leveraging data analytics to optimize inventory and personalization",
@@ -35,7 +35,7 @@ export const industries = {
       slug: "finance",
       name: "Banking & finance",
       word: "Finance",
-      intro: "Secure, scalable digital solutions for modern banking and financial institutions.",
+      intro: "Secure platforms, automation and customer apps for banks, fintechs and investment firms, built with compliance and risk in mind.",
       points: [
         "Empowering banks, fintechs and investment firms with secure, scalable platforms",
         "Streamlining operations through intelligent automation and data-driven decisions",
@@ -48,7 +48,7 @@ export const industries = {
       slug: "health",
       name: "Health",
       word: "Health",
-      intro: "Digital health solutions that enhance patient care and streamline medical operations.",
+      intro: "HIPAA-compliant apps, patient portals and data tools for clinics, hospitals and health systems.",
       points: [
         "Supporting patient-centric care through digital transformation",
         "Developing HIPAA-compliant solutions for clinics, hospitals and health systems",
