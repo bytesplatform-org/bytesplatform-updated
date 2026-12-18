@@ -1,9 +1,16 @@
 import type { NextConfig } from "next";
+import { networkInterfaces } from "node:os";
 import { renamedPosts, retiredPosts } from "./src/data/movedPosts";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  allowedDevOrigins: ["192.168.0.220"],
+  // Lets other devices on the network (phones, other laptops) use the dev server
+  // at this machine's network address. Read when the dev server starts, so a new
+  // address from the router only needs a restart, not an edit.
+  allowedDevOrigins: Object.values(networkInterfaces())
+    .flat()
+    .filter((net) => net?.family === "IPv4" && !net.internal)
+    .map((net) => net!.address),
   // Renamed products and moved blog posts keep their old addresses working (and their search ranking).
   redirects() {
     return [
