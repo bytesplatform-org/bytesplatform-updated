@@ -59,6 +59,7 @@ export const productContent: Record<ProductSlug, ServiceContent> = {
       { q: "Can a Byte Bot be customized to my business?", a: "Yes. Every bot is built for your requirements, whether customer support, sales or internal processes, and speaks in your brand's voice." },
       { q: "Will it integrate with my existing systems?", a: "Byte Bots connect to websites, CRMs, ERPs and chat channels through ready integrations, webhooks and REST endpoints." },
       { q: "How do I get started?", a: "Book a free consultation. We'll scope your use case, then guide you through setup, training and customization." },
+      { q: "What does a Byte Bot do?", a: "A Byte Bot is an AI chatbot trained on your own business content. It answers customer questions in your brand's voice, qualifies leads and hands the conversation to your team when a person is needed. It works on your website, in your CRM and in chat apps, around the clock." },
     ],
     cta: {
       heading: "Ready to transform your conversations",
