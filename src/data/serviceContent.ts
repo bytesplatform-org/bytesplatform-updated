@@ -530,7 +530,7 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
     hero: {
       title: ["Web", "development"],
       intro:
-        "Professional web development tailored to the unique needs of each client, combining creativity with modern technology to build custom solutions that drive business growth.",
+        "We build websites, online stores and web applications for small and mid-size businesses, on WordPress, Shopify or custom code, made to load fast and turn visitors into customers.",
     },
     statement: "Fast, responsive websites and web applications, engineered from the first wireframe to the last deploy.",
     labels: { statement: "Our approach", offer: "Services", highlights: "Platforms", process: "Process", faq: "FAQ" },
@@ -625,7 +625,7 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
     hero: {
       title: ["Search engine", "optimization"],
       intro:
-        "If you're not ranking, you're bleeding revenue. We don't just improve your rankings, we drive targeted organic traffic that converts into real business growth.",
+        "We help businesses get found on Google and in AI search through technical SEO, content built around what customers search for and local SEO, with a weekly report on rankings, traffic and conversions.",
     },
     statement: "Every day, customers search for what you offer. If you're not on page one, those clicks go to your competitors.",
     labels: { statement: "Why SEO", offer: "Services", highlights: "Reporting & management", faq: "FAQ" },
@@ -682,7 +682,7 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
     hero: {
       title: ["Mobile", "apps"],
       intro:
-        "We turn your ideas into powerful mobile experiences, intuitive, user-friendly applications tailored to your business needs.",
+        "We design and build iOS and Android apps, native or cross-platform, from a clickable prototype to App Store and Google Play launch, then keep them current with updates and support.",
     },
     statement: "Your app isn't just a tool. It's a direct line to your customers and an extension of your brand.",
     labels: { statement: "Why mobile", offer: "Services", highlights: "Why us", process: "Features", faq: "FAQ" },
@@ -742,7 +742,7 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
     hero: {
       title: ["Digital", "marketing"],
       intro:
-        "Social media and paid campaigns designed to help businesses grow, creative that connects, backed by strategy that drives results.",
+        "We plan, create and manage social media content and paid ad campaigns, then track them with GA4 and conversion tracking so you can see where every marketing dollar goes.",
     },
     statement: "Great marketing is more than attractive posts. It's a connection with your audience and a brand they remember.",
     labels: { statement: "Our approach", offer: "Social media", highlights: "Paid advertising", faq: "FAQ" },
@@ -786,7 +786,8 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
     },
     hero: {
       title: ["Advanced", "services"],
-      intro: "Transforming businesses through cutting-edge technology and data-driven innovation.",
+      intro:
+        "For companies ready to do more with their data: we modernize data platforms, build analytics and generative AI, connect devices and equipment, and secure the systems behind them.",
     },
     statement: "Your data already holds the answers. We build the systems that find them, protect them and put them to work.",
     labels: { statement: "Why it matters", offer: "Data & analytics", highlights: "Security & innovation", faq: "FAQ" },
