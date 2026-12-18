@@ -187,11 +187,6 @@ export const postLinks: Record<string, InlineLink[]> = {
     { anchor: "advanced analytics", href: "/services/advanced-analytics" },
     { anchor: "digital strategy", href: "/services/digital-consulting-strategy" },
   ],
-  "digital-marketing-trends": [
-    { anchor: "Influencer marketing", href: "/blogs/types-of-social-media-marketing" },
-    { anchor: "Predictive analytics", href: "/services/advanced-analytics" },
-    { anchor: "Bytes Platform", href: "/about" },
-  ],
   "seo-trends": [
     { anchor: "generative engine optimization", href: "/blogs/understanding-generative-engine-optimization-geo" },
     { anchor: "llms.txt", href: "/blogs/why-llm-only-pages-arent-the-answer-to-modern-ai-search" },
@@ -280,7 +275,6 @@ export const postLinks: Record<string, InlineLink[]> = {
   ],
   "why-you-need-more-than-ai-to-still-win-at-seo": [
     { anchor: "keyword research", href: "/blogs/why-is-key-word-research-important-for-business-growth" },
-    { anchor: "Instagram Advertising", href: "/blogs/instagram-advertising-guide" },
   ],
   "best-instagram-advertising-strategy-guide": [
     { anchor: "Instagram advertising", href: "/blogs/instagram-advertising-guide" },
