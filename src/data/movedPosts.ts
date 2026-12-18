@@ -16,10 +16,11 @@ export const renamedPosts: Record<string, string> = {
   "ways-to-improve-your-website-page-load-speed-in-2025": "page-load-speed",
   "how-to-build-a-strong-brand-community-2025": "brand-community",
   "how-to-build-an-augmented-reality-app-in-2025": "augmented-reality-app",
+  "top-5-mobile-app-development-trends-2026": "mobile-app-development-trends",
 };
 
 export const retiredPosts: Record<string, string> = {
   "what-is-omnichannel-marketing": "what-is-omni-channel-marketing",
-  "top-mobile-app-development-trends-2025": "top-5-mobile-app-development-trends-2026",
+  "top-mobile-app-development-trends-2025": "mobile-app-development-trends",
   "how-ai-is-changing-seo": "how-does-ai-impact-seo-strategies",
 };
