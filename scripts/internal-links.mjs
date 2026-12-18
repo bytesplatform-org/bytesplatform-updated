@@ -31,6 +31,7 @@ registerHooks({
 
 const load = (path) => import(join(ROOT, path));
 const { postLinks, pageLinks, relatedPages, pageReading, relatedPosts, linkFixes } = await load("src/data/internalLinks.ts");
+const { renamedPosts, retiredPosts } = await load("src/data/movedPosts.ts");
 const { splitLinks } = await load("src/lib/linkText.ts");
 const { serviceContent } = await load("src/data/serviceContent.ts");
 const { productContent } = await load("src/data/productContent.ts");
@@ -45,7 +46,10 @@ const response = await fetch(`${SANITY}?query=${encodeURIComponent(query)}`);
 if (!response.ok) throw new Error(`Sanity answered ${response.status}`);
 const posts = new Map();
 for (const post of (await response.json()).result) {
-  const slug = post.slug.replace(/^\/+|\/+$/g, "");
+  // As blog.ts: a renamed post is served at its new slug, a retired one not at all.
+  const saved = post.slug.replace(/^\/+|\/+$/g, "");
+  const slug = renamedPosts[saved] ?? saved;
+  if (slug in retiredPosts) continue;
   if (!posts.has(slug)) posts.set(slug, { category: post.category ?? "", date: post.publishedAt, ...portable(post.content ?? []) });
 }
 for (const post of staticPosts) {

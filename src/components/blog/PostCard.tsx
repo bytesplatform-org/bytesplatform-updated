@@ -7,7 +7,7 @@ export default function PostCard({ post }: { post: PostSummary }) {
       <div className={styles.cardMedia}>
         {post.image && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={imageUrl(post.image, 800, 800)} alt="" loading="lazy" />
+          <img src={imageUrl(post.image, 800, 800)} alt={post.imageAlt ?? ""} loading="lazy" />
         )}
       </div>
       <p className={styles.meta}>

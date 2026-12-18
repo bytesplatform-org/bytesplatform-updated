@@ -1,5 +1,6 @@
 import staticPosts from "@/data/staticPosts.json";
 import { relatedPosts } from "@/data/internalLinks";
+import { renamedPosts, retiredPosts } from "@/data/movedPosts";
 import type { PortableBlock, Post, PostSummary } from "./blogFormat";
 
 export * from "./blogFormat";
@@ -22,7 +23,8 @@ const SUMMARY_FIELDS = `
   category,
   publishedAt,
   "updated": _updatedAt,
-  "image": listingImage.asset->url
+  "image": listingImage.asset->url,
+  "imageAlt": listingImage.alt
 `;
 
 async function sanityQuery<T>(query: string, params: Record<string, string> = {}): Promise<T | null> {
@@ -41,16 +43,22 @@ async function sanityQuery<T>(query: string, params: Record<string, string> = {}
 
 const cleanSlug = (slug: string) => slug.replace(/^\/+|\/+$/g, "");
 
-type SanitySummary = { title: string; slug: string; excerpt?: string; category?: string; publishedAt: string; updated?: string; image?: string };
+/** The address a post is served at: a renamed post answers at its new slug (src/data/movedPosts.ts). */
+const currentSlug = (slug: string) => renamedPosts[cleanSlug(slug)] ?? cleanSlug(slug);
+/** The slug a renamed post may still have in Sanity, if any. */
+const formerSlug = (slug: string) => Object.keys(renamedPosts).find((old) => renamedPosts[old] === slug);
+
+type SanitySummary = { title: string; slug: string; excerpt?: string; category?: string; publishedAt: string; updated?: string; image?: string; imageAlt?: string };
 
 const fromSanity = (post: SanitySummary): PostSummary => ({
-  slug: cleanSlug(post.slug),
+  slug: currentSlug(post.slug),
   title: post.title,
   excerpt: post.excerpt ?? "",
   category: post.category ?? "",
   date: post.publishedAt,
   updated: post.updated,
   image: post.image ?? "",
+  imageAlt: post.imageAlt?.trim() || undefined,
 });
 
 const fromStatic = (post: (typeof staticPosts)[number]): PostSummary => ({
@@ -67,27 +75,34 @@ export async function getAllPosts(): Promise<PostSummary[]> {
   const sanity = (await sanityQuery<SanitySummary[]>(
     `*[_type == "post" && status == "published"] | order(publishedAt desc) { ${SUMMARY_FIELDS} }`,
   )) ?? [];
-  const fromCms = sanity.map(fromSanity);
+  // A retired post that is still published in Sanity stays off the site: its address redirects.
+  const fromCms = sanity.map(fromSanity).filter((post) => !(post.slug in retiredPosts));
   const taken = new Set(fromCms.map((post) => post.slug));
   const local = staticPosts.filter((post) => !taken.has(post.slug)).map(fromStatic);
   return [...fromCms, ...local].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 }
 
 export async function getPost(slug: string): Promise<Post | null> {
-  // Slugs were saved both with and without a leading slash in Sanity.
-  const sanity = await sanityQuery<(SanitySummary & { detailImage?: string; content?: PortableBlock[]; seo?: Post["seo"] }) | null>(
-    `*[_type == "post" && status == "published" && slug.current in [$slug, $slashed]][0] {
+  // Old addresses redirect (next.config.ts); they never render a post.
+  if (slug in renamedPosts || slug in retiredPosts) return null;
+  // Slugs were saved both with and without a leading slash in Sanity, and a
+  // renamed post may still carry its former slug there.
+  const former = formerSlug(slug) ?? slug;
+  const sanity = await sanityQuery<(SanitySummary & { detailImage?: string; detailImageAlt?: string; content?: PortableBlock[]; seo?: Post["seo"] }) | null>(
+    `*[_type == "post" && status == "published" && slug.current in [$slug, $slashed, $former, $formerSlashed]][0] {
       ${SUMMARY_FIELDS},
       "detailImage": detailImage.asset->url,
+      "detailImageAlt": detailImage.alt,
       content,
       seo
     }`,
-    { slug, slashed: `/${slug}` },
+    { slug, slashed: `/${slug}`, former, formerSlashed: `/${former}` },
   );
   if (sanity) {
     return {
       ...fromSanity(sanity),
       detailImage: sanity.detailImage ?? sanity.image ?? "",
+      detailImageAlt: sanity.detailImageAlt?.trim() || undefined,
       seo: sanity.seo,
       body: { kind: "portable", blocks: sanity.content ?? [] },
     };

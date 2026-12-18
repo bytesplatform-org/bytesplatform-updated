@@ -29,13 +29,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     keywords: post.seo?.keywords,
-    alternates: { canonical: url },
+    // A post can name another page as its canonical in Sanity (seo.canonicalUrl).
+    alternates: { canonical: post.seo?.canonicalUrl?.trim() || url },
     openGraph: {
       type: "article",
       title,
       description,
       url,
       publishedTime: post.date,
+      modifiedTime: post.updated,
       images: post.detailImage ? [{ url: imageUrl(post.detailImage, 1200, 630) }] : undefined,
     },
   };

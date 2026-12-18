@@ -1,11 +1,17 @@
 import type { NextConfig } from "next";
+import { renamedPosts, retiredPosts } from "./src/data/movedPosts";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   allowedDevOrigins: ["192.168.0.220"],
-  // Renamed products keep their old addresses working (and their search ranking).
+  // Renamed products and moved blog posts keep their old addresses working (and their search ranking).
   redirects() {
     return [
+      ...Object.entries({ ...renamedPosts, ...retiredPosts }).map(([from, to]) => ({
+        source: `/blogs/${from}`,
+        destination: `/blogs/${to}`,
+        permanent: true,
+      })),
       { source: "/products/bytescon", destination: "/products/bytesgov", permanent: true },
       { source: "/products/e-invoicing", destination: "/products/bytesbilling", permanent: true },
       { source: "/products/molarline-ai", destination: "/products/bytesagentic", permanent: true },

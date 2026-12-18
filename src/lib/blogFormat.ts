@@ -23,11 +23,14 @@ export type PostSummary = {
   /** When the post was last edited, if known (Sanity posts only). Used for the sitemap. */
   updated?: string;
   image: string;
+  /** What the card image shows, from Sanity. Absent for older posts, whose image is then treated as decorative. */
+  imageAlt?: string;
 };
 
 export type Post = PostSummary & {
   detailImage: string;
-  seo?: { metaTitle?: string; metaDescription?: string; keywords?: string[] };
+  detailImageAlt?: string;
+  seo?: { metaTitle?: string; metaDescription?: string; keywords?: string[]; canonicalUrl?: string };
   body: { kind: "portable"; blocks: PortableBlock[] } | { kind: "markdown"; text: string };
 };
 

@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import ActionPill from "@/components/ui/ActionPill";
 import { postLinks } from "@/data/internalLinks";
+import { site } from "@/data/site";
 import GoogleSourceButton from "@/components/ui/GoogleSourceButton";
 import heroFoot from "@/components/ui/HeroFoot.module.css";
 import { categoryLabel, formatDate, imageUrl, postHeadings, readingMinutes, type Post, type PostSummary } from "@/lib/blog";
@@ -30,9 +31,11 @@ export default function PostView({ post, related }: { post: Post; related: PostS
     headline: post.title,
     description: post.excerpt,
     datePublished: post.date,
+    dateModified: post.updated ?? post.date,
+    mainEntityOfPage: `${site.url}/blogs/${post.slug}`,
     image: post.detailImage ? imageUrl(post.detailImage, 1200) : undefined,
-    author: { "@type": "Organization", name: "BytesPlatform" },
-    publisher: { "@type": "Organization", name: "BytesPlatform" },
+    author: { "@type": "Organization", name: site.name, url: site.url },
+    publisher: { "@type": "Organization", name: site.name, url: site.url },
   };
 
   return (
@@ -60,7 +63,7 @@ export default function PostView({ post, related }: { post: Post; related: PostS
       {post.detailImage && (
         <div data-hero-fade className={styles.postMedia}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={imageUrl(post.detailImage, 2000)} alt="" />
+          <img src={imageUrl(post.detailImage, 2000)} alt={post.detailImageAlt ?? post.imageAlt ?? ""} />
         </div>
       )}
 
