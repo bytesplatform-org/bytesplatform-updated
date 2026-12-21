@@ -73,7 +73,7 @@ export default function PostView({ post, related }: { post: Post; related: PostS
             {headings.length > 1 && <PostToc headings={headings} />}
             <div className={styles.postAbout}>
               <p className={styles.label}>Written by</p>
-              <p>The BytesPlatform team</p>
+              <p>The Bytes Platform team</p>
               <p className={styles.label}>Need help with this?</p>
               <ActionPill href="/contact" label="Talk to us" />
             </div>

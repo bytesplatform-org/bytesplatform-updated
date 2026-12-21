@@ -9,9 +9,9 @@ export const revalidate = 1200;
 export const metadata: Metadata = {
   title: "Blog Insights on Web, SEO, Apps & Marketing",
   description:
-    "Guides and insights from BytesPlatform on web development, SEO, mobile apps, digital marketing and AI.",
+    "Guides and insights from Bytes Platform on web development, SEO, mobile apps, digital marketing and AI.",
   alternates: { canonical: "/blogs" },
-  openGraph: { title: "Blog · BytesPlatform", url: "/blogs" },
+  openGraph: { title: "Blog · Bytes Platform", url: "/blogs" },
 };
 
 export default async function Page() {

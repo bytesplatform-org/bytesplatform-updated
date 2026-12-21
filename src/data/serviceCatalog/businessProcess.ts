@@ -91,7 +91,7 @@ export const businessProcessServices = {
   "finance-accounting": {
     slug: "finance-accounting",
     meta: {
-      title: "Finance and Accounting Outsourcing Services | BytesPlatform",
+      title: "Finance and Accounting Outsourcing Services | Bytes Platform",
       description:
         "Finance and accounting outsourcing services for procure-to-pay, order-to-cash and record-to-report, plus accounts payable outsourcing. Lighten your close.",
     },

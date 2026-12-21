@@ -83,7 +83,7 @@ export const faqs = [
     a: "Yes. Every business in scope must appoint an ASP. Only an accredited provider can exchange your e-invoices over Peppol and report them to the FTA.",
   },
   {
-    q: "Is BytesPlatform an ASP?",
+    q: "Is Bytes Platform an ASP?",
     a: "No. We prepare and integrate your ERP so that whatever it sends to your ASP passes validation. You keep the ASP you choose, and switching providers later doesn't change the ERP side.",
   },
   {
