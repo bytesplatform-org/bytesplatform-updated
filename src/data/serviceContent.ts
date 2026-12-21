@@ -117,7 +117,7 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
   "saas-product-development": {
     slug: "saas-product-development",
     meta: {
-      title: "SaaS Development Services | MVP to Scale | BytesPlatform",
+      title: "SaaS Development Services | MVP to Scale | Bytes Platform",
       description:
         "SaaS development services from a US SaaS development company: MVP builds, multi-tenant platforms, billing and product modernization. Start your build.",
     },
@@ -791,7 +791,7 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
   "advanced-services": {
     slug: "advanced-services",
     meta: {
-      title: "Data and AI Consulting Services | BytesPlatform",
+      title: "Data and AI Consulting Services | Bytes Platform",
       description:
         "Data and AI consulting services: data modernization, advanced analytics services, generative AI, cybersecurity and emerging tech in one place. Explore.",
     },

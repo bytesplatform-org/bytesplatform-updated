@@ -18,11 +18,11 @@ export const metadata: Metadata = {
   // Google Search Console ownership check.
   verification: { google: "rl2IGjb2-1Ljfgxs0D_OWf_nP52hLtDoMw5oHBfBUHw" },
   title: {
-    default: "BytesPlatform. We Build Intelligent Digital Experiences",
-    template: "%s · BytesPlatform",
+    default: "Bytes Platform. We Build Intelligent Digital Experiences",
+    template: "%s · Bytes Platform",
   },
   description:
-    "BytesPlatform is a Texas-based digital studio building websites, mobile apps, AI automation, and CRM platforms, with SEO and digital marketing to help businesses grow.",
+    "Bytes Platform is a Texas-based digital studio building websites, mobile apps, AI automation, and CRM platforms, with SEO and digital marketing to help businesses grow.",
   keywords: [
     "AI development studio",
     "AI agents",
@@ -34,24 +34,24 @@ export const metadata: Metadata = {
     "custom software development",
     "digital transformation",
     "Bytes Platform",
-    "BytesPlatform",
+    "Bytes Platform",
   ],
-  authors: [{ name: "BytesPlatform" }],
-  creator: "BytesPlatform",
-  publisher: "BytesPlatform",
+  authors: [{ name: "Bytes Platform" }],
+  creator: "Bytes Platform",
+  publisher: "Bytes Platform",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: site.url,
-    siteName: "BytesPlatform",
-    title: "BytesPlatform. We Build Intelligent Digital Experiences",
+    siteName: "Bytes Platform",
+    title: "Bytes Platform. We Build Intelligent Digital Experiences",
     description:
       "AI-powered products, scalable applications and intelligent systems, designed and engineered in-house.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "BytesPlatform. We Build Intelligent Digital Experiences",
+    title: "Bytes Platform. We Build Intelligent Digital Experiences",
     description:
       "AI-powered products, scalable applications and intelligent systems, designed and engineered in-house.",
   },

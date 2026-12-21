@@ -1,6 +1,6 @@
 /** Brand and contact details verified against https://bytesplatform.com/. */
 export const site = {
-  name: "BytesPlatform",
+  name: "Bytes Platform",
   legalName: "Bytes Platform LLC",
   url: "https://bytesplatform.com",
   email: "info@bytesplatform.com",

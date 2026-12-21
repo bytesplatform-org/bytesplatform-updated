@@ -53,7 +53,7 @@ export default function BlogIndex({ posts }: { posts: PostSummary[] }) {
         </h1>
         <div className={heroFoot.foot}>
           <p data-hero-fade className={styles.indexIntro}>
-            Stories, guides and updates from the BytesPlatform team on web, apps, SEO, marketing and AI.
+            Stories, guides and updates from the Bytes Platform team on web, apps, SEO, marketing and AI.
           </p>
           <div data-hero-fade><GoogleSourceButton /></div>
         </div>

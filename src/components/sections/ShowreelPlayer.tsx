@@ -11,7 +11,7 @@ type ShowreelPlayerProps = {
   open: boolean;
   initialPointer: { x: number; y: number };
   onClose: () => void;
-  /** The film to play; defaults to the BytesPlatform showreel. */
+  /** The film to play; defaults to the Bytes Platform showreel. */
   sources?: VideoSource[];
   poster?: string;
   /** Names the film in the dialog's labels ("showreel" → "Close showreel"). */
@@ -160,7 +160,7 @@ export default function ShowreelPlayer({
       style={playerStyle}
       role="dialog"
       aria-modal="true"
-      aria-label={`BytesPlatform ${label}`}
+      aria-label={`Bytes Platform ${label}`}
       aria-hidden={!open}
       onClick={onClose}
       onPointerMove={(event) => {

@@ -4,10 +4,10 @@ import CareersPage from "@/components/careers/CareersPage";
 export const metadata: Metadata = {
   title: "Careers",
   description:
-    "Join BytesPlatform in Denton, Texas. Open roles in engineering, design, marketing and project management. Build the future with us.",
+    "Join Bytes Platform in Denton, Texas. Open roles in engineering, design, marketing and project management. Build the future with us.",
   alternates: { canonical: "/careers" },
   openGraph: {
-    title: "Careers · BytesPlatform",
+    title: "Careers · Bytes Platform",
     description: "Innovate, collaborate and grow alongside a passionate team. See our open roles.",
     url: "/careers",
   },

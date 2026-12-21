@@ -91,7 +91,7 @@ export const dataAiServices = {
   "data-modernization": {
     slug: "data-modernization",
     meta: {
-      title: "Data Modernization Services: Legacy to Cloud | BytesPlatform",
+      title: "Data Modernization Services: Legacy to Cloud | Bytes Platform",
       description:
         "Data modernization services: legacy data migration to Snowflake, Databricks or BigQuery with phased, reconciled cutovers. Request an assessment.",
     },
@@ -177,7 +177,7 @@ export const dataAiServices = {
   "advanced-analytics": {
     slug: "advanced-analytics",
     meta: {
-      title: "Advanced Analytics Services & BI Consulting | BytesPlatform",
+      title: "Advanced Analytics Services & BI Consulting | Bytes Platform",
       description:
         "Advanced analytics services and business intelligence consulting: Power BI and Tableau dashboards, predictive models, embedded analytics. Book a call.",
     },
@@ -263,7 +263,7 @@ export const dataAiServices = {
   "data-management": {
     slug: "data-management",
     meta: {
-      title: "Data Governance Services & Data Management | BytesPlatform",
+      title: "Data Governance Services & Data Management | Bytes Platform",
       description:
         "Data governance services and data management consulting: frameworks, data quality, MDM and catalog/lineage built for compliance. Get an assessment.",
     },
@@ -349,7 +349,7 @@ export const dataAiServices = {
   "connected-intelligence": {
     slug: "connected-intelligence",
     meta: {
-      title: "IoT Development Services & Solutions | BytesPlatform",
+      title: "IoT Development Services & Solutions | Bytes Platform",
       description:
         "IoT development services from an IoT solutions provider: platforms, edge computing, digital twins and monitoring secured device to cloud. Scope a pilot.",
     },

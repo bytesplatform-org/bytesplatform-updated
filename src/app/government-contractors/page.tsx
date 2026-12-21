@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import GovContractorsPage from "@/components/govcon/GovContractorsPage";
 
-const title = "Government Websites, Portals & ERPs | Section 508 Ready | BytesPlatform";
+const title = "Government Websites, Portals & ERPs | Section 508 Ready | Bytes Platform";
 const description =
   "Accessible, secure websites, portals, CRMs and ERPs for government agencies and contractors, delivered with Section 508 and security evidence.";
 

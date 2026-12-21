@@ -29,7 +29,7 @@ export default function SiteFooter() {
         </nav>
       </div>
 
-      <div className={styles.wordmark} aria-label="BytesPlatform"><span>BytesPlatform<span className={styles.period}>.</span></span></div>
+      <div className={styles.wordmark} aria-label="Bytes Platform"><span>BytesPlatform<span className={styles.period}>.</span></span></div>
 
       <div className={styles.legal}>
         <p>© 2026 {site.legalName}</p>

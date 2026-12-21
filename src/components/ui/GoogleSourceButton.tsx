@@ -50,7 +50,7 @@ export default function GoogleSourceButton({ className = "" }: { className?: str
       target="_blank"
       rel="noopener noreferrer"
       onClick={onClick}
-      aria-label="Add BytesPlatform as a preferred source on Google"
+      aria-label="Add Bytes Platform as a preferred source on Google"
       className={`${styles.button} ${className}`.trim()}
     >
       <span className={styles.g} aria-hidden><GoogleG /></span>

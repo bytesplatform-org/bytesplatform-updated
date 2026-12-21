@@ -5,7 +5,7 @@ export const cloudSecurityServices = {
   "cloud-operations-migration": {
     slug: "cloud-operations-migration",
     meta: {
-      title: "Cloud Migration Services & Managed Cloud Ops | BytesPlatform",
+      title: "Cloud Migration Services & Managed Cloud Ops | Bytes Platform",
       description:
         "Cloud migration services and cloud managed services: readiness assessment, landing zones, phased AWS, Azure or GCP moves and FinOps. Plan your migration.",
     },
@@ -91,7 +91,7 @@ export const cloudSecurityServices = {
   "cloud-application-development": {
     slug: "cloud-application-development",
     meta: {
-      title: "Cloud Application Development Services | BytesPlatform",
+      title: "Cloud Application Development Services | Bytes Platform",
       description:
         "Cloud application development services: cloud-native application development, API integration, legacy modernization and CI/CD on AWS or Azure. Talk to us.",
     },
@@ -178,7 +178,7 @@ export const cloudSecurityServices = {
   "managed-services": {
     slug: "managed-services",
     meta: {
-      title: "Managed IT Services | 24/7 Support & SLAs | BytesPlatform",
+      title: "Managed IT Services | 24/7 Support & SLAs | Bytes Platform",
       description:
         "Managed IT services with 24/7 monitoring, help desk and infrastructure support under clear SLAs. Built for small businesses and growing teams. Get a quote.",
     },
