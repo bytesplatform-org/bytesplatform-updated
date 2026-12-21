@@ -114,7 +114,7 @@ export default function ClientsSection() {
                       aria-label={`${client.name} (opens in a new tab)`}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element -- small static logos */}
-                      <img src={client.logo} alt="" loading="lazy" decoding="async" />
+                      <img src={client.logo} alt={`${client.name} logo`} loading="lazy" decoding="async" />
                     </a>
                   </li>
                 )),
