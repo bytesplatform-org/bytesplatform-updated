@@ -3,7 +3,7 @@ import GovContractorsPage from "@/components/govcon/GovContractorsPage";
 import { faqs } from "@/data/govcon";
 import { breadcrumbs, faqPage, JsonLd } from "@/lib/structuredData";
 
-const title = "Government Websites, Portals & ERPs | Section 508 Ready | Bytes Platform";
+const title = "Section 508 Government Websites & Portals | Bytes Platform";
 const description =
   "Accessible, secure websites, portals, CRMs and ERPs for government agencies and contractors, delivered with Section 508 and security evidence.";
 

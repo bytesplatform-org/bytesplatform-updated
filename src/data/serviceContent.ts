@@ -107,6 +107,8 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
       { q: "Will AI agents replace my team?", a: "Agents take over repetitive, rules-heavy work so your team can spend time on the decisions and relationships that need people. Sensitive actions can always require human approval." },
       { q: "Is my data safe?", a: "We design around your data policies. Access is limited to what each agent needs, activity is logged, and we can deploy with providers and regions that meet your compliance requirements." },
       { q: "How long does an AI automation project take?", a: "A focused workflow can be prototyped in a few weeks. Larger multi-agent systems are delivered in phases, with each phase in use before the next begins." },
+      { q: "What business tasks can AI automation handle?", a: "Repetitive, rules-based work with clear inputs: answering common customer questions, processing documents and invoices, qualifying leads, updating CRM records and producing routine reports. AI agents add judgment on top, such as reading an email and deciding what to do next." },
+      { q: "How do I start with AI automation?", a: "Start with one process that's high-volume, repetitive and easy to measure, such as support emails or invoice entry. Automate that, measure the hours saved and errors avoided, then expand. A first project should prove its value before you change anything else." },
     ],
     cta: {
       heading: "Ready to put AI to work",
@@ -614,6 +616,8 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
       { q: "Do you build e-commerce websites?", a: "Yes. We build Shopify stores with custom themes, payment gateway integrations and optimized checkout flows, and WooCommerce storefronts on WordPress. For B2B ordering portals and marketplaces, see digital commerce." },
       { q: "Which content management system (CMS) should my website use?", a: "It depends on who updates the site and what it has to do. WordPress suits content-heavy business websites, Shopify suits online stores, and Webflow or a custom build suits sites with unusual design or functionality. We recommend one after discovery." },
       { q: "Do you maintain websites after launch?", a: "Yes. Website maintenance and support covers monitoring, regular updates and new features based on how visitors use the site." },
+      { q: "How do I choose a web development company?", a: "Look at work they've built that's similar to what you need, ask who will actually do the work, and check that they cover what happens after launch: hosting, security updates and changes. A good partner asks about your business goals before talking about design." },
+      { q: "What makes a business website rank well and turn visitors into customers?", a: "Fast loading, a clear mobile layout, pages that answer what buyers search for, and an obvious next step on every page, such as a call, a form or a booking. We build those in from the start rather than adding them after launch." },
     ],
     cta: {
       heading: "Ready to transform your digital presence",
@@ -671,6 +675,9 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
       { q: "Do you offer local SEO services?", a: "Yes. Local SEO helps your business rank in nearby searches and attract customers in your area." },
       { q: "Will SEO work for any type of business?", a: "SEO benefits businesses of every size and industry, from local stores to e-commerce platforms and service providers." },
       { q: "Where is Bytes Platform located?", a: "Our office is at 2809 Joshua Street in Denton, Texas, part of the Dallas-Fort Worth area. We take on SEO projects for businesses in Denton, across North Texas and throughout the United States." },
+      { q: "What does an SEO agency do for a small business?", a: "An SEO agency finds the searches your customers use, fixes technical problems that stop Google from reading your site, improves and writes the pages that should rank, and earns mentions from other sites. For a small business that usually starts with local search, your Google Business Profile and the service pages buyers land on." },
+      { q: "How do I choose an SEO company?", a: "Look for an agency that explains what it will change and why, reports on leads and revenue rather than rankings alone, and refuses shortcuts like bought links or mass-produced AI pages. Ask how it handles AI search too, since a growing share of searches end in an AI answer." },
+      { q: "Does SEO help my business show up in ChatGPT and Google's AI Overviews?", a: "Yes. AI search tools mostly quote pages that search engines already find and trust, so SEO is the foundation. We also structure pages so AI search tools can quote them: direct answers, sourced facts, clear headings and structured data." },
     ],
     cta: {
       heading: "Ready to let search bring you business",
@@ -732,6 +739,8 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
       { q: "Do you offer app maintenance and updates?", a: "Yes. We provide ongoing maintenance with new features, security patches and performance improvements." },
       { q: "Where is Bytes Platform located?", a: "Our office is at 2809 Joshua Street in Denton, Texas, part of the Dallas-Fort Worth area. We take on mobile app projects for businesses in Denton, across North Texas and throughout the United States." },
       { q: "What if I need a web app as well as a mobile app?", a: "This service covers iOS and Android apps on their own. If the same product also needs a web version, our web and mobile apps service builds both on one shared backend and design system. For a company website or online store, see web development." },
+      { q: "Should I build a native app or a cross-platform app?", a: "Cross-platform frameworks such as Flutter and React Native build iOS and Android apps from one codebase, which suits most business apps and keeps maintenance lower. Native development makes sense when you need the deepest access to device features or the highest possible performance." },
+      { q: "How do I choose an app development company?", a: "Ask to see apps they've shipped and kept running, who will design and build yours, and how they handle testing, app store approval and updates after launch. A good partner starts by asking what the app must achieve for your business, not which features to add." },
     ],
     cta: {
       heading: "Ready to elevate your mobile presence",
@@ -781,6 +790,8 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
       { q: "Do you offer SEO as part of digital marketing?", a: "SEO is a separate service with its own weekly reporting. The two work well together: ads bring immediate reach, while SEO builds traffic that doesn't depend on ad spend. See our SEO services." },
       { q: "Is digital marketing better for lead generation or brand awareness?", a: "It does both, and the campaign is built differently for each. Paid search with conversion tracking suits lead generation, where every enquiry is counted. Social content and short-form video suit brand awareness, where reach and engagement matter." },
       { q: "Do you create the content, or do we?", a: "We create it. Posts, stories, reels and ad creative are made by our team and planned in a content calendar." },
+      { q: "What does a digital marketing agency do?", a: "A digital marketing agency plans and runs the channels that bring you customers online: search, paid ads, social media, email and content. It decides which channels fit your goals and budget, creates the campaigns, tracks results and moves money toward what works." },
+      { q: "Which digital marketing channels work best for small businesses?", a: "Usually search first, since it reaches people already looking for what you sell, then a channel that fits where your customers spend time, such as Meta ads for consumers or LinkedIn for B2B. Email turns those visitors into repeat customers. The right mix depends on what you sell and to whom." },
     ],
     cta: {
       heading: "Ready to grow your audience",
