@@ -34,7 +34,7 @@ export default function PostView({ post, related }: { post: Post; related: PostS
     dateModified: post.updated ?? post.date,
     mainEntityOfPage: `${site.url}/blogs/${post.slug}`,
     image: post.detailImage ? imageUrl(post.detailImage, 1200) : undefined,
-    author: { "@type": "Organization", name: site.name, url: site.url },
+    author: { "@type": "Organization", name: site.name, url: site.url, sameAs: [site.social.linkedin] },
     publisher: { "@type": "Organization", name: site.name, url: site.url },
   };
 
@@ -73,7 +73,7 @@ export default function PostView({ post, related }: { post: Post; related: PostS
             {headings.length > 1 && <PostToc headings={headings} />}
             <div className={styles.postAbout}>
               <p className={styles.label}>Written by</p>
-              <p>The Bytes Platform team</p>
+              <p>{site.name}</p>
               <p className={styles.label}>Need help with this?</p>
               <ActionPill href="/contact" label="Talk to us" />
             </div>
