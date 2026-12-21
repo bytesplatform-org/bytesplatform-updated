@@ -37,9 +37,10 @@ export const metadataOnlyEdits: { from: string; to: string; rewritten: string[] 
     ],
   },
   {
-    // Brand name spelling made consistent ("Bytes Platform") in 14 posts; no article was rewritten.
+    // Brand name spelling made consistent ("Bytes Platform") in 14 posts. The two trends posts below
+    // were also reworked that day (summary list, new figures, method note).
     from: "2026-12-21T00:00:00Z",
     to: "2026-12-22T00:00:00Z",
-    rewritten: [],
+    rewritten: ["8-seo-trends-for-2026", "7-digital-marketing-trends-in-2026"],
   },
 ];
