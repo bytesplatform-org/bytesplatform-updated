@@ -16,7 +16,7 @@ export const site = {
   social: {
     facebook: "https://www.facebook.com/share/1Kc3xtzhqa/",
     instagram: "https://www.instagram.com/bytesplatform/",
-    linkedin: "https://www.linkedin.com/company/bytebloom-solutionss",
+    linkedin: "https://www.linkedin.com/company/bytesplatform",
   },
   links: {
     // Google "Add as a preferred source" deeplink (Search Central docs).
