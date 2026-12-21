@@ -58,7 +58,7 @@ export const productContent: Record<ProductSlug, ServiceContent> = {
       { q: "How do Byte Bots work?", a: "Each bot is trained on your business's own content and connected to your tools. It answers customer questions, qualifies leads and hands off to your team when a person is needed." },
       { q: "Can a Byte Bot be customized to my business?", a: "Yes. Every bot is built for your requirements, whether customer support, sales or internal processes, and speaks in your brand's voice." },
       { q: "Will it integrate with my existing systems?", a: "Byte Bots connect to websites, CRMs, ERPs and chat channels through ready integrations, webhooks and REST endpoints." },
-      { q: "How do I get started?", a: "Book a free consultation. We'll scope your use case, then guide you through setup, training and customization." },
+      { q: "How do I get started?", a: "Talk to us. We'll scope your use case, then guide you through setup, training and customization." },
       { q: "What does a Byte Bot do?", a: "A Byte Bot is an AI chatbot trained on your own business content. It answers customer questions in your brand's voice, qualifies leads and hands the conversation to your team when a person is needed. It works on your website, in your CRM and in chat apps, around the clock." },
     ],
     cta: {
@@ -348,7 +348,7 @@ export const productContent: Record<ProductSlug, ServiceContent> = {
       { q: "Do I have to use Bytes ERP?", a: "No. BytesBilling works on its own with any ERP or accounting software that is not accredited, such as Odoo, QuickBooks or Xero, through a simple HTTPS API." },
       { q: "What formats and rules does it support?", a: "PINT AE (UBL 2.1) invoices and credit notes, including zero-rated, exempt, reverse-charge and foreign-currency cases, validated against the official UBL schema and UAE VAT rules before transmission." },
       { q: "How long are invoices kept?", a: "Retention follows Cabinet Decision 74/2023: five years by default, seven for real estate, with a legal hold that suspends expiry during a dispute or audit. Retention is set per tenant." },
-      { q: "How do I get started?", a: "Book a free consultation. We'll review your invoicing flow, connect BytesBilling to your ERP or set you up on Bytes ERP, and run certification samples before go-live." },
+      { q: "How do I get started?", a: "Talk to us. We'll review your invoicing flow, connect BytesBilling to your ERP or set you up on Bytes ERP, and run certification samples before go-live." },
     ],
     cta: {
       heading: "Ready for the UAE e-invoicing mandate",

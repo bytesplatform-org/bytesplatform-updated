@@ -526,7 +526,7 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
     meta: {
       title: "Web Development Company in Denton, TX | Custom Websites",
       description:
-        "Web development company in Denton, Texas, building fast, SEO-ready websites, custom web apps and Shopify stores for US businesses. Get a free quote.",
+        "Web development company in Denton, Texas, building fast, SEO-ready websites, custom web apps and Shopify stores for US businesses. Get a quote.",
     },
     hero: {
       title: ["Web", "development"],
@@ -735,7 +735,7 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
     ],
     cta: {
       heading: "Ready to elevate your mobile presence",
-      body: "We craft custom mobile apps tailored to your business. Book a free app consultation and bring your vision to life.",
+      body: "We craft custom mobile apps tailored to your business. Talk to us and bring your vision to life.",
     },
   },
 
