@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import CaseStudiesPage from "@/components/casestudies/CaseStudiesPage";
 
-const title = "Case Studies & Live Demos: BytesGov, BytesBilling | Bytes Platform";
+const title = "Case Studies & Live Demos | Bytes Platform";
 const description =
   "How we built BytesGov for federal contractors and BytesBilling for UAE e-invoicing. Read the case studies, then try each platform in a live demo.";
 

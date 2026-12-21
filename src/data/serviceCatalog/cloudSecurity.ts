@@ -5,7 +5,7 @@ export const cloudSecurityServices = {
   "cloud-operations-migration": {
     slug: "cloud-operations-migration",
     meta: {
-      title: "Cloud Migration Services & Managed Cloud Ops | Bytes Platform",
+      title: "Cloud Migration & Managed Cloud Ops | Bytes Platform",
       description:
         "Cloud migration services and cloud managed services: readiness assessment, landing zones, phased AWS, Azure or GCP moves and FinOps. Plan your migration.",
     },
