@@ -74,7 +74,7 @@ const ORG_JSONLD = {
   "@type": "ProfessionalService",
   name: site.name,
   legalName: site.legalName,
-  alternateName: "Bytes Platform",
+  alternateName: "BytesPlatform",
   url: site.url,
   description:
     "Technology studio building AI-powered products, web and mobile applications, CRM platforms and intelligent automation.",
