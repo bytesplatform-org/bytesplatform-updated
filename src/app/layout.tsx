@@ -86,6 +86,7 @@ const ORG_JSONLD = {
     streetAddress: site.address.street,
     addressLocality: site.address.city,
     addressRegion: "TX",
+    postalCode: site.address.postalCode,
     addressCountry: "US",
   },
   areaServed: "Worldwide",
