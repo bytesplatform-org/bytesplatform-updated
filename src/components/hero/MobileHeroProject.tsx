@@ -110,7 +110,7 @@ export default function MobileHeroProject() {
       <div ref={blobRef} className={styles.blob} style={{ clipPath: `url(#${clipId})` }}>
         <img
           src="/hero/mobile-blob-image-1.png"
-          alt=""
+          alt="Laptop showing an analytics dashboard with charts built by Bytes Platform"
           className={styles.image}
           draggable={false}
         />

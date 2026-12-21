@@ -63,7 +63,7 @@ export const postLinks: Record<string, InlineLink[]> = {
   ],
   "google-core-update-april-2026": [
     { anchor: "March 2026 core update", href: "/blogs/google-core-update-march-2026-seo-impact-recovery" },
-    { anchor: "AI Overviews", href: "/blogs/ai-search-visibility" },
+    { anchor: "Search Console data", href: "/blogs/how-does-google-search-console-work" },
   ],
   "biggest-marketing-problem": [
     { anchor: "across industries", href: "/industries" },
@@ -107,7 +107,6 @@ export const postLinks: Record<string, InlineLink[]> = {
     { anchor: "user-friendly", href: "/blogs/what-features-make-a-mobile-app-user-friendly" },
   ],
   "flutter-for-mobile-app-development": [
-    { anchor: "across industries", href: "/industries" },
     { anchor: "startups", href: "/blogs/what-are-the-most-effective-seo-strategies-for-startups" },
     { anchor: "development framework", href: "/blogs/how-to-choose-right-development-framework" },
     { anchor: "development team", href: "/services/staff-augmentation" },
@@ -314,8 +313,8 @@ export const postLinks: Record<string, InlineLink[]> = {
     { anchor: "animations", href: "/blogs/what-is-motion-design-in-web-development" },
   ],
   "understanding-generative-engine-optimization-geo": [
-    { anchor: "user intent", href: "/blogs/what-is-user-intent-in-seo" },
-    { anchor: "SEO trends", href: "/blogs/seo-trends" },
+    { anchor: "keyword stuffing", href: "/blogs/what-is-black-hat-seo" },
+    { anchor: "AI Overviews", href: "/blogs/seo-trends" },
   ],
   "what-is-inclusive-web-design": [
     { anchor: "web design", href: "/blogs/5-elements-of-great-website-design" },
@@ -518,7 +517,7 @@ export const postLinks: Record<string, InlineLink[]> = {
     { anchor: "IoT solutions", href: "/services/connected-intelligence" },
   ],
   "why-social-media-marketing-is-important": [
-    { anchor: "customer support", href: "/services/contact-center" },
+    { anchor: "customer service", href: "/services/contact-center" },
     { anchor: "LinkedIn Ads", href: "/blogs/ultimate-guide-linkedin-advertising" },
   ],
   "how-to-conduct-a-social-media-audit": [
@@ -655,6 +654,12 @@ export const postLinks: Record<string, InlineLink[]> = {
  * by the field the anchor sits in ("offer.items.2", "faqs.0", "summary").
  */
 export const pageLinks: Record<string, Record<string, InlineLink[]>> = {
+  "/services/ai-automation": {
+    "faqs.4": [{ anchor: "answering common customer questions", href: "/products/byte-bots" }],
+  },
+  "/services/seo": {
+    "faqs.7": [{ anchor: "AI search tools", href: "/blogs/understanding-generative-engine-optimization-geo" }],
+  },
   "/services/crm-erp-systems": {
     "process.steps.4": [{ anchor: "ongoing support", href: "/services/managed-services" }],
     "faqs.1": [{ anchor: "legacy systems", href: "/services/data-modernization" }],
@@ -676,6 +681,7 @@ export const pageLinks: Record<string, Record<string, InlineLink[]>> = {
     "faqs.4": [{ anchor: "web development", href: "/services/web" }, { anchor: "mobile app development", href: "/services/app" }, { anchor: "SaaS product development", href: "/services/saas-product-development" }],
   },
   "/services/app": {
+    "faqs.6": [{ anchor: "Flutter", href: "/blogs/flutter-for-mobile-app-development" }],
     "highlights.items.2": [{ anchor: "Ongoing maintenance", href: "/services/managed-services" }],
     "faqs.5": [{ anchor: "web and mobile apps", href: "/services/web-mobile-app-development" }, { anchor: "web development", href: "/services/web" }],
   },
