@@ -91,7 +91,7 @@ export const dataAiServices = {
   "data-modernization": {
     slug: "data-modernization",
     meta: {
-      title: "Data Modernization Services: Legacy to Cloud | Bytes Platform",
+      title: "Data Modernization: Legacy to Cloud | Bytes Platform",
       description:
         "Data modernization services: legacy data migration to Snowflake, Databricks or BigQuery with phased, reconciled cutovers. Request an assessment.",
     },
