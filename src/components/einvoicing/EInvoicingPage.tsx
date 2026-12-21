@@ -159,7 +159,7 @@ function LeadForm() {
 
   return (
     <form className={styles.form} noValidate onSubmit={submit}>
-      <p className={styles.formTitle}>Book a free readiness review</p>
+      <p className={styles.formTitle}>Book a readiness review</p>
       <p className={styles.formNote}>Tell us about your setup. We&apos;ll reply within one business day.</p>
       <div className={styles.formGrid}>
         {input("name", "Full name", "text", "name")}
