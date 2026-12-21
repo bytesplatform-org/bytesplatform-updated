@@ -4,6 +4,7 @@ import GovServicePage from "@/components/govcon/GovServicePage";
 import { findGovernmentService, governmentServices, govServicePath } from "@/data/governmentServices";
 import { pageLinks } from "@/data/internalLinks";
 import { site } from "@/data/site";
+import { faqPage, JsonLd } from "@/lib/structuredData";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -54,15 +55,12 @@ export default async function Page({ params }: Props) {
         { "@type": "ListItem", position: 3, name: service.title, item: url },
       ],
     },
-  ];
+    faqPage(service.faqs),
+  ].filter((item) => item !== null);
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <GovServicePage service={service} related={related} links={pageLinks[govServicePath(service.slug)]} />
     </>
   );
