@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import EInvoicingPage from "@/components/einvoicing/EInvoicingPage";
+import { faqs } from "@/data/einvoicing";
+import { breadcrumbs, faqPage, JsonLd } from "@/lib/structuredData";
 
 export const metadata: Metadata = {
   title: { absolute: "UAE E-Invoicing: 2027 Deadlines, Rules & ERP Readiness" },
@@ -15,5 +17,11 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <EInvoicingPage />;
+  const schema = [breadcrumbs([{ name: "UAE E-Invoicing", path: "/e-invoicing" }]), faqPage(faqs)].filter((item) => item !== null);
+  return (
+    <>
+      <JsonLd data={schema} />
+      <EInvoicingPage />
+    </>
+  );
 }

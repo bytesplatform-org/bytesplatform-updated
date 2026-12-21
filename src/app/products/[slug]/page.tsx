@@ -4,6 +4,7 @@ import ServicePage from "@/components/services/ServicePage";
 import { getPageExplore } from "@/lib/internalLinks";
 import { productContent } from "@/data/productContent";
 import { productLinks, type ProductSlug } from "@/data/products";
+import { breadcrumbs, faqPage, JsonLd } from "@/lib/structuredData";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -30,5 +31,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const content = find((await params).slug);
   if (!content) notFound();
-  return <ServicePage content={content} indexed explore={await getPageExplore(`/products/${content.slug}`)} />;
+  const path = `/products/${content.slug}`;
+  const name = productLinks.find((link) => link.slug === content.slug)?.label ?? content.hero.title.join(" ");
+  const schema = [breadcrumbs([{ name, path }]), faqPage(content.faqs)].filter((item) => item !== null);
+  return (
+    <>
+      <JsonLd data={schema} />
+      <ServicePage content={content} indexed explore={await getPageExplore(path)} />
+    </>
+  );
 }

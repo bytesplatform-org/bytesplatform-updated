@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import GovContractorsPage from "@/components/govcon/GovContractorsPage";
+import { faqs } from "@/data/govcon";
+import { breadcrumbs, faqPage, JsonLd } from "@/lib/structuredData";
 
 const title = "Government Websites, Portals & ERPs | Section 508 Ready | Bytes Platform";
 const description =
@@ -16,5 +18,11 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <GovContractorsPage />;
+  const schema = [breadcrumbs([{ name: "Government Contractors", path: "/government-contractors" }]), faqPage(faqs)].filter((item) => item !== null);
+  return (
+    <>
+      <JsonLd data={schema} />
+      <GovContractorsPage />
+    </>
+  );
 }
