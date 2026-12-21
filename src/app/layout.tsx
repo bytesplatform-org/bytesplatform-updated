@@ -16,7 +16,11 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   // Google Search Console ownership check.
-  verification: { google: "rl2IGjb2-1Ljfgxs0D_OWf_nP52hLtDoMw5oHBfBUHw" },
+  verification: {
+    google: "rl2IGjb2-1Ljfgxs0D_OWf_nP52hLtDoMw5oHBfBUHw",
+    // Bing Webmaster Tools. Keep it: removing the tag unverifies the site.
+    other: { "msvalidate.01": "7692501C7253980C0B2DE4A17787589F" },
+  },
   title: {
     default: "Bytes Platform. We Build Intelligent Digital Experiences",
     template: "%s · Bytes Platform",
