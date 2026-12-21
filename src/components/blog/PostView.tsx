@@ -10,6 +10,15 @@ import PostCard from "./PostCard";
 import PostToc from "./PostToc";
 import styles from "./Blog.module.css";
 
+/** Where each blog category's readers go next: the service the post supports. */
+const categoryService: Record<string, { href: string; name: string }> = {
+  WEB: { href: "/services/web", name: "web development services" },
+  APP: { href: "/services/app", name: "app development services" },
+  SEO: { href: "/services/seo", name: "SEO services" },
+  MARKETING: { href: "/services/marketing", name: "digital marketing services" },
+  "ADVANCED SERVICES": { href: "/services/advanced-services", name: "AI, cloud and data services" },
+};
+
 function Words({ text }: { text: string }) {
   return (
     <>
@@ -25,6 +34,7 @@ function Words({ text }: { text: string }) {
 
 export default function PostView({ post, related }: { post: Post; related: PostSummary[] }) {
   const headings = postHeadings(post.body);
+  const service = categoryService[post.category ?? ""];
   const articleLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -79,7 +89,18 @@ export default function PostView({ post, related }: { post: Post; related: PostS
             </div>
           </div>
         </aside>
-        <PostBody body={post.body} links={postLinks[post.slug]} />
+        <div>
+          <PostBody body={post.body} links={postLinks[post.slug]} />
+          <aside className={styles.postCta} aria-label="Work with Bytes Platform">
+            <p className={styles.label}>Next step</p>
+            <p className={styles.postCtaTitle}>Want this handled for your business?</p>
+            <p className={styles.postCtaText}>
+              {site.name} helps small and mid-size businesses put ideas like these into practice
+              {service ? <>, from strategy to launch. See how our <a href={service.href}>{service.name}</a> work, or tell us what you need.</> : <>. Tell us what you need.</>}
+            </p>
+            <ActionPill href="/contact" label="Talk to us" />
+          </aside>
+        </div>
       </div>
 
       {related.length > 0 && (

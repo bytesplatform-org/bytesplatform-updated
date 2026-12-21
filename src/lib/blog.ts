@@ -128,7 +128,7 @@ export async function getPost(slug: string): Promise<Post | null> {
  * Up to `count` other posts: the closest matches by content from
  * src/data/internalLinks.ts, then the newest in the same category.
  */
-export async function getRelatedPosts(post: PostSummary, count = 3): Promise<PostSummary[]> {
+export async function getRelatedPosts(post: PostSummary, count = 4): Promise<PostSummary[]> {
   const all = (await getAllPosts()).filter((other) => other.slug !== post.slug);
   const bySlug = new Map(all.map((other) => [other.slug, other]));
   const picked = (relatedPosts[post.slug] ?? []).flatMap((slug) => bySlug.get(slug) ?? []);
