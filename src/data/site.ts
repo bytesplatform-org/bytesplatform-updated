@@ -10,6 +10,7 @@ export const site = {
     street: "2809 Joshua Street",
     city: "Denton",
     region: "Texas",
+    postalCode: "76209",
     country: "United States",
     map: "https://www.google.com/maps/search/?api=1&query=Bytes+Platform+LLC,+2809+Joshua+Street+Denton,+Texas,+United+States",
   },
