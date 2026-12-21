@@ -64,7 +64,7 @@ export default function BlogIndex({ posts }: { posts: PostSummary[] }) {
           <a data-hero-fade href={`/blogs/${featured.slug}`} className={styles.featured}>
             <div className={styles.featuredMedia}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={imageUrl(featured.image, 1200, 1200)} alt="" />
+              <img src={imageUrl(featured.image, 1200, 1200)} alt={featured.imageAlt ?? ""} />
             </div>
             <div className={styles.featuredText}>
               <p className={styles.meta}>

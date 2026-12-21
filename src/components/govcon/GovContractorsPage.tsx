@@ -521,7 +521,7 @@ export default function GovContractorsPage() {
               <article data-reveal data-liquid-card key={service.slug} className={styles.type}>
                 <div data-liquid-media className={styles.media}>
                   {/* eslint-disable-next-line @next/next/no-img-element -- also the WebGL texture source */}
-                  <img src={service.image} alt="" loading="lazy" decoding="async" width={900} height={600} />
+                  <img src={service.image} alt={`${service.title}: government contracting service`} loading="lazy" decoding="async" width={900} height={600} />
                 </div>
                 <div className={styles.typeHead}>
                   <span className={ui.index}>{service.number}</span>

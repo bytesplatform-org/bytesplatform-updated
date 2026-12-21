@@ -119,8 +119,8 @@ export default function GovServicePage({ service, related, links = {} }: { servi
               </div>
             </div>
             <div className={styles.heroMedia}>
-              {/* eslint-disable-next-line @next/next/no-img-element -- static, decorative */}
-              <img data-hero-image className={styles.banner} src={service.image} alt="" width={900} height={600} />
+              {/* eslint-disable-next-line @next/next/no-img-element -- static banner */}
+              <img data-hero-image className={styles.banner} src={service.image} alt={`${service.title}: government contracting service`} width={900} height={600} />
             </div>
           </header>
 
@@ -240,8 +240,8 @@ export default function GovServicePage({ service, related, links = {} }: { servi
             <ul className={styles.related}>
               {related.map((item) => (
                 <li data-reveal key={item.slug}>
-                  {/* eslint-disable-next-line @next/next/no-img-element -- decorative thumbnail */}
-                  <img src={item.image} alt="" width={900} height={600} loading="lazy" />
+                  {/* eslint-disable-next-line @next/next/no-img-element -- thumbnail */}
+                  <img src={item.image} alt={item.title} width={900} height={600} loading="lazy" />
                   <div>
                     <span className={styles.relatedNumber}>{item.number}</span>
                     <h3><a href={`${govServicePath(item.slug)}${query}`}>{item.title}</a></h3>
