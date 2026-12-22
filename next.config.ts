@@ -15,6 +15,11 @@ const nextConfig: NextConfig = {
       { source: "/products/bytescon", destination: "/products/bytesgov", permanent: true },
       { source: "/products/e-invoicing", destination: "/products/bytesbilling", permanent: true },
       { source: "/products/molarline-ai", destination: "/products/bytesagentic", permanent: true },
+      // Section addresses without a page of their own: people and crawlers try them, so send them to the
+      // homepage section that lists them instead of a 404.
+      { source: "/services", destination: "/#services", permanent: true },
+      { source: "/products", destination: "/", permanent: true },
+      { source: "/government-contractors/services", destination: "/government-contractors", permanent: true },
     ];
   },
 };
