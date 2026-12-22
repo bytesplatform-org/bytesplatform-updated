@@ -13,7 +13,7 @@ export const productContent: Record<ProductSlug, ServiceContent> = {
     meta: {
       title: "Byte Bots: AI Chatbot for Customer Support & Leads",
       description:
-        "Byte Bots is an AI chatbot for customer support and lead generation, trained on your data and plugged into your CRM and website. Book a free demo today.",
+        "Byte Bots is an AI chatbot for customer support and lead generation, trained on your data and connected to your CRM, website and chat apps.",
     },
     hero: {
       title: ["Byte Bots"],
@@ -63,7 +63,7 @@ export const productContent: Record<ProductSlug, ServiceContent> = {
     ],
     cta: {
       heading: "Ready to transform your conversations",
-      body: "Book a free Byte Bots consultation and see how AI can power your business.",
+      body: "Talk to us about Byte Bots and see how AI can power your business.",
     },
   },
 
@@ -155,7 +155,7 @@ export const productContent: Record<ProductSlug, ServiceContent> = {
     ],
     cta: {
       heading: "Ready to transform your customer relationships",
-      body: "Book a free Byte Suites consultation, or talk to us about a custom ERP.",
+      body: "Talk to us about Byte Suites, or about a custom ERP for your business.",
     },
   },
   "bytesgov": {
@@ -254,7 +254,7 @@ export const productContent: Record<ProductSlug, ServiceContent> = {
     ],
     cta: {
       heading: "Ready to win more federal contracts",
-      body: "Book a free BytesGov consultation and see your pipeline scored, mapped and ready to bid.",
+      body: "Talk to us about BytesGov and see your pipeline scored, mapped and ready to bid.",
     },
   },
   "bytesbilling": {
@@ -352,7 +352,7 @@ export const productContent: Record<ProductSlug, ServiceContent> = {
     ],
     cta: {
       heading: "Ready for the UAE e-invoicing mandate",
-      body: "Book a free BytesBilling consultation and see your first invoice validated, delivered and archived.",
+      body: "Talk to us about BytesBilling and see your first invoice validated, delivered and archived.",
     },
   },
   "bytesagentic": {

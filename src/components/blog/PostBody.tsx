@@ -60,10 +60,39 @@ function renderPortable(blocks: PortableBlock[], pending: InlineLink[]) {
     list = null;
   };
 
+  // A run of paragraphs written as "| a | b |" rows becomes a table; the first row is the header
+  // and "|---|" separator rows are dropped. Sanity has no table block, so posts store rows this way.
+  let rows: { key: string | number; cells: string[] }[] = [];
+  const flushTable = () => {
+    if (!rows.length) return;
+    const [head, ...body] = rows;
+    out.push(
+      <div key={`table-${out.length}`} className={styles.tableWrap}>
+        <table>
+          <thead><tr>{head.cells.map((cell, i) => <th key={i} scope="col">{cell}</th>)}</tr></thead>
+          <tbody>
+            {body.map((row) => (
+              <tr key={row.key}>{row.cells.map((cell, i) => (i === 0 ? <th key={i} scope="row">{cell}</th> : <td key={i}>{cell}</td>))}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>,
+    );
+    rows = [];
+  };
+
   blocks.forEach((block, index) => {
     const key = block._key ?? index;
     // Anything that isn't a text block (the dataset has one empty code block) is skipped.
     if (!block.children) return;
+    const raw = block.children.map((child) => child.text).join("").trim();
+    if (!block.listItem && (block.style ?? "normal") === "normal" && /^\|.*\|$/.test(raw)) {
+      flush();
+      const cells = raw.slice(1, -1).split("|").map((cell) => cell.trim());
+      if (!cells.every((cell) => /^:?-{3,}:?$/.test(cell))) rows.push({ key, cells });
+      return;
+    }
+    flushTable();
     if (block.listItem) {
       if (list && list.type !== block.listItem) flush();
       list ??= { type: block.listItem, items: [] };
@@ -82,6 +111,7 @@ function renderPortable(blocks: PortableBlock[], pending: InlineLink[]) {
     else out.push(<p key={key}>{content}</p>);
   });
   flush();
+  flushTable();
   return out;
 }
 
