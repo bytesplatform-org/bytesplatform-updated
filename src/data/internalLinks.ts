@@ -410,8 +410,8 @@ export const postLinks: Record<string, InlineLink[]> = {
     { anchor: "customer service", href: "/blogs/what-are-the-benefits-of-ai-in-customer-service" },
     { anchor: "software development", href: "/blogs/how-ai-is-reshaping-development" },
     { anchor: "digital transformation", href: "/services/digital-consulting-strategy" },
-    { anchor: "automate repetitive tasks", href: "/services/ai-automation" },
-    { anchor: "digital marketing", href: "/services/marketing" },
+    { anchor: "automate many repetitive tasks", href: "/services/ai-automation" },
+    { anchor: "personalized marketing", href: "/services/marketing" },
   ],
   "what-is-the-30-rule-in-ai": [
     { anchor: "digital transformation", href: "/services/digital-consulting-strategy" },

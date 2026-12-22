@@ -180,7 +180,7 @@ const newest = [...posts.entries()].sort((a, b) => Date.parse(b[1].date) - Date.
 for (const [slug, post] of posts) {
   const picked = (relatedPosts[slug] ?? []).filter((other) => posts.has(other) && other !== slug);
   const fill = newest.filter((other) => other !== slug && posts.get(other).category === post.category);
-  for (const other of [...new Set([...picked, ...fill])].slice(0, 3)) link(`/blogs/${slug}`, `/blogs/${other}`);
+  for (const other of [...new Set([...picked, ...fill])].slice(0, 4)) link(`/blogs/${slug}`, `/blogs/${other}`);
 }
 
 const thin = [...routes].filter((route) => !exempt.has(route) && (sources.get(route)?.size ?? 0) < 2);
