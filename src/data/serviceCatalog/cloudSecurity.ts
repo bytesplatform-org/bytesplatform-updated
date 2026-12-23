@@ -271,7 +271,7 @@ export const cloudSecurityServices = {
     hero: {
       title: ["Digital", "infrastructure"],
       intro:
-        "We design, build and maintain the networks, servers, hybrid environments and workplace technology your business runs on, from the office floor to the cloud. Our home base is Denton, Texas, and our clients are all over the US.",
+        "We design, build and maintain the networks, servers, hybrid environments and workplace technology your business runs on, from the office floor to the cloud. Our home base is Denton, Texas.",
     },
     statement: "Every application depends on the layers beneath it. When the network, servers and devices are solid, everything above them works better.",
     labels: { statement: "Why it matters", offer: "Services", highlights: "How we build", process: "Process", faq: "FAQ" },
