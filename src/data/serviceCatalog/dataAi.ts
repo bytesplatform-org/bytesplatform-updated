@@ -12,7 +12,7 @@ export const dataAiServices = {
     hero: {
       title: ["Generative AI", "built into your product"],
       intro:
-        "We help you find where generative AI earns its place, then build it into your own software, copilots, generation features and the models behind them, tested and governed.",
+        "As an AI development company in Denton, Texas, we help you find where generative AI earns its place, then build it into your own software, copilots, generation features and the models behind them, tested and governed.",
     },
     statement: "Generative AI is easy to demo and hard to ship. We focus on the part after the demo: quality, cost and trust.",
     labels: { statement: "Why GenAI", offer: "Services", highlights: "How we build", process: "Process", faq: "FAQ" },
@@ -98,7 +98,7 @@ export const dataAiServices = {
     hero: {
       title: ["Data", "modernization"],
       intro:
-        "We move your data off ageing databases and warehouses onto a modern cloud platform, with pipelines that keep it fresh and ready for reporting and AI.",
+        "From Denton, Texas, we move your data off ageing databases and warehouses onto a modern cloud platform, with pipelines that keep it fresh and ready for reporting and AI.",
     },
     statement: "AI and analytics are only as good as the data under them. We rebuild that foundation without stopping the business.",
     labels: { statement: "Why modernize", offer: "Services", highlights: "How we work", process: "Process", faq: "FAQ" },
@@ -184,7 +184,7 @@ export const dataAiServices = {
     hero: {
       title: ["Advanced", "analytics"],
       intro:
-        "We turn your data into dashboards, forecasts and models that answer real business questions, and put them in front of the people who make the calls.",
+        "We turn your data into dashboards, forecasts and models that answer real business questions, and put them in front of the people who make the calls, whether they work down the road in Denton or across the country.",
     },
     statement: "Most companies have more data than answers. We close that gap with analytics people actually use.",
     labels: { statement: "Why analytics", offer: "Services", highlights: "How we work", process: "Process", faq: "FAQ" },
@@ -270,7 +270,7 @@ export const dataAiServices = {
     hero: {
       title: ["Data management", "& governance"],
       intro:
-        "We put the rules, tools and ownership in place so your data stays accurate, secure and easy to find, across every system that uses it.",
+        "Based in Denton, Texas, we put the rules, tools and ownership in place so your data stays accurate, secure and easy to find, across every system that uses it.",
     },
     statement: "When nobody owns the data, everybody argues about it. We set up the ownership and controls that end the argument.",
     labels: { statement: "Why it matters", offer: "Services", highlights: "How we work", process: "Process", faq: "FAQ" },
@@ -356,7 +356,7 @@ export const dataAiServices = {
     hero: {
       title: ["Connected", "intelligence"],
       intro:
-        "We connect your devices, machines and sites to software that collects their data, watches it in real time and acts when something changes.",
+        "Working from Denton, Texas, we connect your devices, machines and sites to software that collects their data, watches it in real time and acts when something changes.",
     },
     statement: "Your equipment already produces the data. We connect it, make sense of it and put it to work.",
     labels: { statement: "Why connect", offer: "Services", highlights: "How we build", process: "Process", faq: "FAQ" },
