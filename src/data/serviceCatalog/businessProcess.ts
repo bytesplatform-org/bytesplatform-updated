@@ -353,7 +353,7 @@ export const businessProcessServices = {
     hero: {
       title: ["Recruitment process", "outsourcing"],
       intro:
-        "We run all or part of your hiring, from sourcing and screening to scheduling and offers, so your managers meet better candidates with less effort. We're based in Denton, Texas, and recruit for companies across the US.",
+        "We run all or part of your hiring, from sourcing and screening to scheduling and offers, so your managers meet better candidates with less effort. We're based in Denton, Texas.",
     },
     statement: "Good candidates don't wait around. We keep your hiring pipeline moving, and give your managers back the time they spend on admin.",
     labels: { statement: "Why RPO", offer: "Services", highlights: "How we work", process: "Process", faq: "FAQ" },
