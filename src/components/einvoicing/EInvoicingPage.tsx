@@ -189,7 +189,7 @@ function LeadForm() {
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
         </span>
       </button>
-      {status === "error" && <p className={styles.error} role="alert">Couldn&apos;t send your request. Please try again or email info@bytesplatform.com.</p>}
+      {status === "error" && <p className={styles.error} role="alert">Couldn&apos;t send your request. Please try again or email developers@bytesplatform.com.</p>}
       <p className={styles.consent}>
         By submitting, you agree to our <a href="/privacy-policy">Privacy Policy</a> and to being contacted about your request.
       </p>

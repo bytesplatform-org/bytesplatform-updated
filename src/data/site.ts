@@ -3,7 +3,7 @@ export const site = {
   name: "Bytes Platform",
   legalName: "Bytes Platform LLC",
   url: "https://bytesplatform.com",
-  email: "info@bytesplatform.com",
+  email: "developers@bytesplatform.com",
   phone: "+1 833 323 0371",
   phoneHref: "tel:+18333230371",
   address: {

@@ -154,7 +154,7 @@ export const company = [
   { label: "Business size", value: "[Small business: confirm in SAM.gov]" },
   { label: "Certifications", value: "[8(a) / WOSB / HUBZone / none]" },
   { label: "Headquarters", value: "Denton, Texas, USA" },
-  { label: "Point of contact", value: "[Name, title] · info@bytesplatform.com" },
+  { label: "Point of contact", value: "[Name, title] · developers@bytesplatform.com" },
 ];
 
 /** Ways to start. Prices are PLACEHOLDERS. */

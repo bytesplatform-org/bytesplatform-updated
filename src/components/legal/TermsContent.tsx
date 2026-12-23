@@ -70,7 +70,7 @@ export default function TermsContent() {
       <p>
         For any inquiries about these Terms or our Services, please contact:<br />
         <strong>Bytes Platform</strong><br />
-        Email: <a href="mailto:info@bytesplatform.com">info@bytesplatform.com</a><br />
+        Email: <a href="mailto:developers@bytesplatform.com">developers@bytesplatform.com</a><br />
         Website: <a href="https://bytesplatform.com" target="_blank" rel="noopener noreferrer">bytesplatform.com</a>
       </p>
 

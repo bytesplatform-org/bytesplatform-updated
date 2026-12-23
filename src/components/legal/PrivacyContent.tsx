@@ -100,7 +100,7 @@ export default function PrivacyContent() {
         <li>Data portability</li>
         <li>Withdrawal of consent</li>
       </ul>
-      <p>To exercise these rights, please contact us at <a href="mailto:info@bytesplatform.com">info@bytesplatform.com</a>.</p>
+      <p>To exercise these rights, please contact us at <a href="mailto:developers@bytesplatform.com">developers@bytesplatform.com</a>.</p>
 
       <h2>Do-Not-Track (DNT)</h2>
       <p>
@@ -119,7 +119,7 @@ export default function PrivacyContent() {
         <strong>Bytes Platform LLC</strong><br />
         2809 Joshua Street<br />
         Denton, Texas, United States<br />
-        Email: <a href="mailto:info@bytesplatform.com">info@bytesplatform.com</a>
+        Email: <a href="mailto:developers@bytesplatform.com">developers@bytesplatform.com</a>
       </p>
 
     </>
