@@ -66,6 +66,20 @@ export function service({ name, description, path }: { name: string; description
   };
 }
 
+/** A Bytes Platform software product, for a product page. No price: the pages don't list one. */
+export function softwareApplication({ name, description, path }: { name: string; description: string; path: string }): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name,
+    description,
+    url: `${site.url}${path}`,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    publisher: provider,
+  };
+}
+
 const FAQ_HEADING = /\b(faqs?|frequently asked|questions)\b/i;
 
 /**

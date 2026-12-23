@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SHARE_IMAGE } from "@/lib/shareImage";
 import EInvoicingPage from "@/components/einvoicing/EInvoicingPage";
 import { faqs } from "@/data/einvoicing";
 import { breadcrumbs, faqPage, JsonLd } from "@/lib/structuredData";
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   description:
     "UAE e-invoicing starts 1 Jan 2027 for AED 50M+ firms. Check UAE e-invoicing requirements, PINT AE and ASP deadlines, then get your ERP ready with us.",
   alternates: { canonical: "/e-invoicing" },
-  openGraph: {
+  openGraph: { images: [SHARE_IMAGE],
     title: "UAE E-Invoicing: 2027 Deadlines, Rules & ERP Readiness",
     description:
       "UAE e-invoicing starts 1 Jan 2027 for AED 50M+ firms. Check UAE e-invoicing requirements, PINT AE and ASP deadlines, then get your ERP ready with us.",

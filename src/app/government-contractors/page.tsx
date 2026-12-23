@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SHARE_IMAGE } from "@/lib/shareImage";
 import GovContractorsPage from "@/components/govcon/GovContractorsPage";
 import { faqs } from "@/data/govcon";
 import { breadcrumbs, faqPage, JsonLd } from "@/lib/structuredData";
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/government-contractors" },
-  openGraph: { title, description, url: "/government-contractors" },
+  openGraph: { images: [SHARE_IMAGE], title, description, url: "/government-contractors" },
 };
 
 export default function Page() {

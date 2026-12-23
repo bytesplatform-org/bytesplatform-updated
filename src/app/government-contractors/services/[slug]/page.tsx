@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SHARE_IMAGE } from "@/lib/shareImage";
 import { notFound } from "next/navigation";
 import GovServicePage from "@/components/govcon/GovServicePage";
 import { findGovernmentService, governmentServices, govServicePath } from "@/data/governmentServices";
@@ -22,9 +23,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = govServicePath(service.slug);
   return {
     title: { absolute: title },
-    description: service.summary,
+    description: service.metaDescription ?? service.summary,
     alternates: { canonical: url },
-    openGraph: { title, description: service.summary, url },
+    openGraph: { title, description: service.metaDescription ?? service.summary, url, images: [SHARE_IMAGE] },
   };
 }
 
@@ -39,7 +40,7 @@ export default async function Page({ params }: Props) {
       "@context": "https://schema.org",
       "@type": "Service",
       name: service.title,
-      description: service.summary,
+      description: service.metaDescription ?? service.summary,
       serviceType: service.title,
       url,
       areaServed: { "@type": "Country", name: "United States" },

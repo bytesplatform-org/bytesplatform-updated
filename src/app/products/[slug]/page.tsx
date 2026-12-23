@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { SHARE_IMAGE } from "@/lib/shareImage";
 import { notFound } from "next/navigation";
 import ServicePage from "@/components/services/ServicePage";
 import { getPageExplore } from "@/lib/internalLinks";
 import { productContent } from "@/data/productContent";
 import { productLinks, type ProductSlug } from "@/data/products";
-import { breadcrumbs, faqPage, JsonLd } from "@/lib/structuredData";
+import { breadcrumbs, faqPage, JsonLd, softwareApplication } from "@/lib/structuredData";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: content.meta.title },
     description: content.meta.description,
     alternates: { canonical: url },
-    openGraph: { title: content.meta.title, description: content.meta.description, url },
+    openGraph: { images: [SHARE_IMAGE], title: content.meta.title, description: content.meta.description, url },
   };
 }
 
@@ -33,7 +34,11 @@ export default async function Page({ params }: Props) {
   if (!content) notFound();
   const path = `/products/${content.slug}`;
   const name = productLinks.find((link) => link.slug === content.slug)?.label ?? content.hero.title.join(" ");
-  const schema = [breadcrumbs([{ name, path }]), faqPage(content.faqs)].filter((item) => item !== null);
+  const schema = [
+    softwareApplication({ name, description: content.meta.description, path }),
+    breadcrumbs([{ name, path }]),
+    faqPage(content.faqs),
+  ].filter((item) => item !== null);
   return (
     <>
       <JsonLd data={schema} />

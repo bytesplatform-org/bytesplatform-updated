@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SHARE_IMAGE } from "@/lib/shareImage";
 import { notFound } from "next/navigation";
 import ServicePage from "@/components/services/ServicePage";
 import { getPageExplore } from "@/lib/internalLinks";
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: content.meta.title },
     description: content.meta.description,
     alternates: { canonical: url },
-    openGraph: { title: content.meta.title, description: content.meta.description, url },
+    openGraph: { images: [SHARE_IMAGE], title: content.meta.title, description: content.meta.description, url },
   };
 }
 

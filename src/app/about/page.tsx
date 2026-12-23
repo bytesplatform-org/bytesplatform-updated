@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SHARE_IMAGE } from "@/lib/shareImage";
 import AboutPage from "@/components/about/AboutPage";
 
 export const metadata: Metadata = {
@@ -6,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "Meet Bytes Platform, a Texas-based digital transformation company building web, app, AI and CRM platforms for clients across the US. Get to know us.",
   alternates: { canonical: "/about" },
-  openGraph: {
+  openGraph: { images: [SHARE_IMAGE],
     title: "About Bytes Platform | Texas Digital Transformation Company",
     description:
       "Meet Bytes Platform, a Texas-based digital transformation company building web, app, AI and CRM platforms for clients across the US. Get to know us.",
