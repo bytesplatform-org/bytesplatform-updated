@@ -250,7 +250,7 @@ export const productContent: Record<ProductSlug, ServiceContent> = {
       { q: "Where does the data come from?", a: "SAM.gov, FPDS and USAspending are synced automatically, with FAR and DFARS clause libraries built in. State and municipal portals, grants and civilian programs can be added as modules." },
       { q: "Does it work with multiple clients?", a: "Yes. BytesGov is multi-tenant by design. Each client gets its own pipeline, portal and branded reports, with no data shared across clients." },
       { q: "Can I use it from Claude or other AI tools?", a: "Yes. The API & MCP Access module provides MCP servers for opportunity search, knowledge, proposals and core platform data, plus a REST API for custom integrations." },
-      { q: "How is it priced?", a: "A base plan covers search, scoring and the decision engine. Feature modules are added individually from $29/mo, or unlocked together with All Access. Every plan starts with a fourteen-day free trial and every module enabled." },
+      { q: "How is it priced?", a: "A base plan covers search, scoring and the decision engine. Feature modules can be added one at a time, or unlocked together with All Access. Every plan starts with a seven-day free trial with every module enabled." },
     ],
     cta: {
       heading: "Ready to win more federal contracts",
