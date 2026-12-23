@@ -59,6 +59,7 @@ const PAGE_FILES = {
   "/contact": ["src/app/contact/page.tsx", "src/components/contact/ContactPage.tsx"],
   "/careers": ["src/app/careers/page.tsx", "src/components/careers/CareersPage.tsx", "src/data/careers.ts"],
   "/industries": ["src/app/industries/page.tsx", "src/components/industries/IndustriesPage.tsx", "src/data/industries.ts"],
+  "/ai-digital-marketing-denton-tx": ["src/app/ai-digital-marketing-denton-tx/page.tsx", "src/data/dentonContent.ts", "src/components/services/ServicePage.tsx"],
   "/e-invoicing": ["src/app/e-invoicing/page.tsx", "src/components/einvoicing/EInvoicingPage.tsx", "src/data/einvoicing.ts"],
   "/government-contractors": [
     "src/app/government-contractors/page.tsx",

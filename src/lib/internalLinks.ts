@@ -11,6 +11,7 @@ const labels = new Map<string, string>([
   ...governmentServices.map(({ slug, title }) => [govServicePath(slug), `${title} for government`] as const),
   ["/government-contractors", "Government contractors"],
   ["/e-invoicing", "UAE e-invoicing"],
+  ["/ai-digital-marketing-denton-tx", "AI & digital marketing in Denton, TX"],
   ["/case-studies", "Case studies"],
 ]);
 
