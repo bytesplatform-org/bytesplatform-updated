@@ -12,7 +12,7 @@ export const cloudSecurityServices = {
     hero: {
       title: ["Cloud operations", "& migration"],
       intro:
-        "We move your applications and data to the cloud in planned stages, then run the environment with the monitoring, automation and cost control it needs to stay healthy.",
+        "We move your applications and data to the cloud in planned stages, then run the environment from Denton, Texas with the monitoring, automation and cost control it needs to stay healthy.",
     },
     statement: "A migration is not finished when the servers move. It is finished when the new environment is faster, safer and cheaper to run.",
     labels: { statement: "Why the cloud", offer: "Services", highlights: "How we run it", process: "Process", faq: "FAQ" },
@@ -98,7 +98,7 @@ export const cloudSecurityServices = {
     hero: {
       title: ["Cloud app development", "& integration"],
       intro:
-        "We build cloud-native applications, connect the systems your business depends on and modernize legacy software so it can scale, ship faster and cost less to run.",
+        "As a software and AI development company in Denton, Texas, we build cloud-native applications, connect the systems your business depends on and modernize legacy software so it can scale, ship faster and cost less to run.",
     },
     statement: "Software built for the cloud scales with demand, recovers on its own and ships updates without drama. We build it that way from the start.",
     labels: { statement: "Why cloud-native", offer: "Services", highlights: "How we build", process: "Process", faq: "FAQ" },
@@ -185,7 +185,7 @@ export const cloudSecurityServices = {
     hero: {
       title: ["Managed", "services"],
       intro:
-        "We take ongoing responsibility for your applications and IT, covering monitoring, support, maintenance and steady improvement under service levels agreed up front.",
+        "We take ongoing responsibility for your applications and IT from our office in Denton, Texas, covering monitoring, support, maintenance and steady improvement under service levels agreed up front.",
     },
     statement: "Systems don't stand still after launch. Someone has to watch them, fix them and keep them current. We do that work, every day.",
     labels: { statement: "Why managed", offer: "Services", highlights: "How we work", process: "Onboarding", faq: "FAQ" },
@@ -271,7 +271,7 @@ export const cloudSecurityServices = {
     hero: {
       title: ["Digital", "infrastructure"],
       intro:
-        "We design, build and maintain the networks, servers, hybrid environments and workplace technology your business runs on, from the office floor to the cloud.",
+        "We design, build and maintain the networks, servers, hybrid environments and workplace technology your business runs on, from the office floor to the cloud. Our home base is Denton, Texas, and our clients are all over the US.",
     },
     statement: "Every application depends on the layers beneath it. When the network, servers and devices are solid, everything above them works better.",
     labels: { statement: "Why it matters", offer: "Services", highlights: "How we build", process: "Process", faq: "FAQ" },
@@ -357,7 +357,7 @@ export const cloudSecurityServices = {
     hero: {
       title: ["Cybersecurity", "services"],
       intro:
-        "We find the gaps in your systems, close them and help you stay ahead of threats, across your cloud, applications, devices and people.",
+        "We find the gaps in your systems, close them and help you stay ahead of threats, across your cloud, applications, devices and people, for businesses in Denton, across Texas and nationwide.",
     },
     statement: "Security is not a product you buy once. It is a set of habits, controls and checks that have to hold up every day.",
     labels: { statement: "Why security", offer: "Services", highlights: "How we protect", process: "Process", faq: "FAQ" },
@@ -443,7 +443,7 @@ export const cloudSecurityServices = {
     hero: {
       title: ["Emerging", "technologies"],
       intro:
-        "We help you test new technologies against real business problems, with focused prototypes that show what works before you commit to a full build.",
+        "We help you test new technologies against real business problems. From Denton, Texas, we build focused prototypes that show what works before you commit to a full build.",
     },
     statement: "New technology is only worth adopting when it solves a real problem. We find out quickly, with working prototypes rather than slide decks.",
     labels: { statement: "Why explore", offer: "Services", highlights: "How we work", process: "Process", faq: "FAQ" },

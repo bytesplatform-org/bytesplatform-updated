@@ -38,7 +38,7 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
     hero: {
       title: ["AI automation", "& AI agents"],
       intro:
-        "We design AI agents and automated workflows that handle the repetitive work across sales, support and operations, connected to the systems your team already uses.",
+        "We're an AI development company in Denton, Texas, designing AI agents and automated workflows that handle the repetitive work across sales, support and operations, connected to the systems your team already uses.",
     },
     statement: "Most of a team's week goes to work a well-built agent could do. We build the agents, and the guardrails around them.",
     labels: { statement: "Why automate", offer: "Services", highlights: "How we build", process: "Process", faq: "FAQ" },
@@ -126,7 +126,7 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
     hero: {
       title: ["Custom SaaS", "& products"],
       intro:
-        "We take software products from idea to paying customers, covering strategy, design, engineering and launch, with one team that stays with the product as it grows.",
+        "We take software products from idea to paying customers, covering strategy, design, engineering and launch. We're based in Denton, Texas, and one team stays with the product as it grows.",
     },
     statement: "A good product is more than working code. It's the right features, shipped in the right order, on a foundation that scales.",
     labels: { statement: "Our approach", offer: "Services", highlights: "Foundations", process: "Process", faq: "FAQ" },
@@ -213,7 +213,7 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
     hero: {
       title: ["Web & mobile", "apps"],
       intro:
-        "Web applications and mobile apps that share one design language and one backend, built to feel fast and natural on every screen.",
+        "Web applications and mobile apps that share one design language and one backend, designed and built in Denton, Texas to feel fast and natural on every screen.",
     },
     statement: "Your customers move between laptop and phone all day. Your product should move with them.",
     labels: { statement: "Our approach", offer: "Services", highlights: "Why one team", process: "Process", faq: "FAQ" },
@@ -299,7 +299,7 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
     hero: {
       title: ["CRM & ERP", "systems"],
       intro:
-        "We build and integrate CRM and ERP systems that fit the way your business runs, so customers, sales, finance and operations share one source of truth.",
+        "From our office in Denton, Texas, we build and integrate CRM and ERP systems that fit the way your business runs, so customers, sales, finance and operations share one source of truth.",
     },
     statement: "When every department keeps its own spreadsheet, nobody sees the whole business. We connect the pieces.",
     labels: { statement: "Why it matters", offer: "Services", highlights: "Modules", process: "Implementation", faq: "FAQ" },
@@ -382,7 +382,7 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
     hero: {
       title: ["Government", "proposal tech"],
       intro:
-        "Technology that helps contractors find the right government opportunities sooner and respond with stronger, compliant proposals in less time.",
+        "Technology, built in Denton, Texas, that helps contractors find the right government opportunities sooner and respond with stronger, compliant proposals in less time.",
     },
     statement: "Winning public contracts starts long before the proposal. It starts with seeing the right opportunity in time to bid on it.",
     labels: { statement: "Why it matters", offer: "Services", highlights: "Capabilities", process: "Process", faq: "FAQ" },
@@ -463,7 +463,7 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
     hero: {
       title: ["E-invoicing &", "integration"],
       intro:
-        "We connect your ERP, accounting and sales systems to e-invoicing networks and to each other, so invoices go out compliant and data flows without re-keying.",
+        "Based in Denton, Texas, we connect your ERP, accounting and sales systems to e-invoicing networks and to each other, so invoices go out compliant and data flows without re-keying.",
     },
     statement: "An e-invoicing mandate is only as smooth as the data your systems send. We fix the data and the connections behind it.",
     labels: { statement: "Why it matters", offer: "Services", highlights: "What changes", process: "Process", faq: "FAQ" },
@@ -809,7 +809,7 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
     hero: {
       title: ["Advanced", "services"],
       intro:
-        "For companies ready to do more with their data: we modernize data platforms, build analytics and generative AI, connect devices and equipment, and secure the systems behind them.",
+        "For companies ready to do more with their data, we modernize data platforms, build analytics and generative AI, connect devices and equipment, and secure the systems behind them, all from one team in Denton, Texas.",
     },
     statement: "Your data already holds the answers. We build the systems that find them, protect them and put them to work.",
     labels: { statement: "Why it matters", offer: "Data & analytics", highlights: "Security & innovation", faq: "FAQ" },

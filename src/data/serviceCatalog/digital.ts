@@ -12,7 +12,7 @@ export const digitalServices = {
     hero: {
       title: ["Digital consulting", "& strategy"],
       intro:
-        "We help you decide what to build, in what order and why, then stay on to design it and see it delivered, so the plan never gets lost between the slide deck and the codebase.",
+        "We help you decide what to build, in what order and why, then stay on to design it and see it delivered. Working from Denton, Texas, we make sure the plan never gets lost between the slide deck and the codebase.",
     },
     statement: "A strategy is only as good as what ships from it. We write plans our own engineers would be happy to build.",
     labels: { statement: "Why strategy", offer: "Services", highlights: "How we work", process: "Process", faq: "FAQ" },
@@ -93,7 +93,7 @@ export const digitalServices = {
     hero: {
       title: ["Digital", "commerce"],
       intro:
-        "We build online stores, B2B ordering portals and marketplaces that are fast to browse, simple to buy from and connected to the systems that fulfil every order.",
+        "We're a Denton, Texas company building online stores, B2B ordering portals and marketplaces that are fast to browse, simple to buy from and connected to the systems that fulfil every order.",
     },
     statement: "Selling online is more than a storefront. We build the whole path, from first search to delivered order.",
     labels: { statement: "Why it matters", offer: "Services", highlights: "How we build", process: "Process", faq: "FAQ" },

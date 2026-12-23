@@ -12,7 +12,7 @@ export const businessProcessServices = {
     hero: {
       title: ["Contact center", "services"],
       intro:
-        "We run customer and technical support across phone, chat, email and social, with trained agents on the conversations that need a person and AI on the ones that don't.",
+        "We run customer and technical support across phone, chat, email and social, with trained agents on the conversations that need a person and AI on the ones that don't. As an AI development company in Denton, Texas, we build that automation ourselves.",
     },
     statement: "Customers remember how fast and how well they were helped. We staff the queue, build the automation around it and keep both improving.",
     labels: { statement: "Why it matters", offer: "Services", highlights: "How we work", process: "Process", faq: "FAQ" },
@@ -98,7 +98,7 @@ export const businessProcessServices = {
     hero: {
       title: ["Finance &", "accounting"],
       intro:
-        "We take on the day-to-day work of your finance team, from payables and receivables to reconciliations and close, and automate the steps that slow it down.",
+        "We take on the day-to-day work of your finance team, from payables and receivables to reconciliations and close. Since we build AI and automation here in Denton, Texas, we also automate the steps that slow it down.",
     },
     statement: "Finance teams lose too many hours to keying in invoices and chasing reconciliations. We take that work on, and make it faster each month.",
     labels: { statement: "Why it matters", offer: "Services", highlights: "How we work", process: "Process", faq: "FAQ" },
@@ -184,7 +184,7 @@ export const businessProcessServices = {
     hero: {
       title: ["Staff", "augmentation"],
       intro:
-        "Add engineers, designers and data and AI specialists to your team when you need them. They work in your tools, join your rituals and report to your leads.",
+        "Add engineers, designers and data and AI specialists from our Denton, Texas company to your team when you need them. They work in your tools, join your rituals and report to your leads.",
     },
     statement: "Hiring takes months. Your roadmap doesn't wait. We add the skills you're missing, so the work keeps moving.",
     labels: { statement: "Why augment", offer: "Roles", highlights: "How we work", process: "Process", faq: "FAQ" },
@@ -267,7 +267,7 @@ export const businessProcessServices = {
     hero: {
       title: ["Legal process", "outsourcing"],
       intro:
-        "We support law firms and in-house legal teams with document review, contract management, research and paralegal work, under the direction of your attorneys.",
+        "From Denton, Texas, we support law firms and in-house legal teams with document review, contract management, research and paralegal work, under the direction of your attorneys.",
     },
     statement: "Lawyers should spend their time on legal judgment, not on sorting documents. We take on the volume work, and your attorneys stay in charge.",
     labels: { statement: "Why outsource", offer: "Services", highlights: "How we work", process: "Process", faq: "FAQ" },
@@ -353,7 +353,7 @@ export const businessProcessServices = {
     hero: {
       title: ["Recruitment process", "outsourcing"],
       intro:
-        "We run all or part of your hiring, from sourcing and screening to scheduling and offers, so your managers meet better candidates with less effort.",
+        "We run all or part of your hiring, from sourcing and screening to scheduling and offers, so your managers meet better candidates with less effort. We're based in Denton, Texas, and recruit for companies across the US.",
     },
     statement: "Good candidates don't wait around. We keep your hiring pipeline moving, and give your managers back the time they spend on admin.",
     labels: { statement: "Why RPO", offer: "Services", highlights: "How we work", process: "Process", faq: "FAQ" },
