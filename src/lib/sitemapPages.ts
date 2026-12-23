@@ -39,7 +39,6 @@ export async function getSitemapPages() {
     page("/careers"),
     page("/industries"),
     page("/e-invoicing"),
-    page("/ai-digital-marketing-denton-tx"),
     page("/government-contractors"),
     page("/case-studies"),
     ...serviceLinks.map(({ slug }) => page(`/services/${slug}`)),

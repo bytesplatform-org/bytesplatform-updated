@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
       { source: "/services", destination: "/#services", permanent: true },
       { source: "/products", destination: "/", permanent: true },
       { source: "/government-contractors/services", destination: "/government-contractors", permanent: true },
+      // Denton page taken down pending team review; temporary so it can come back.
+      { source: "/ai-digital-marketing-denton-tx", destination: "/services/marketing", permanent: false },
     ];
   },
 };

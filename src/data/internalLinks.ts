@@ -673,16 +673,7 @@ export const pageLinks: Record<string, Record<string, InlineLink[]>> = {
     "faqs.7": [{ anchor: "digital commerce", href: "/services/digital-commerce" }],
   },
   "/services/marketing": {
-    "faqs.4": [{ anchor: "Denton, Texas", href: "/ai-digital-marketing-denton-tx" }],
     "faqs.6": [{ anchor: "SEO services", href: "/services/seo" }],
-  },
-  "/ai-digital-marketing-denton-tx": {
-    "offer.items.0": [{ anchor: "Technical SEO", href: "/services/seo" }],
-    "offer.items.1": [{ anchor: "Google AI Overviews", href: "/blogs/ai-search-visibility" }],
-    "offer.items.2": [{ anchor: "Google Ads", href: "/services/marketing" }],
-    "offer.items.4": [{ anchor: "mobile-first websites", href: "/services/web" }],
-    "offer.items.5": [{ anchor: "Website chatbots", href: "/products/byte-bots" }, { anchor: "AI agents", href: "/services/ai-automation" }],
-    "faqs.0": [{ anchor: "contact page", href: "/contact" }],
   },
   "/services/web-mobile-app-development": {
     "offer.items.1": [{ anchor: "iOS and Android", href: "/services/app" }],
@@ -745,9 +736,8 @@ export const relatedPages: Record<string, string[]> = {
   "/services/e-invoicing-integration": ["/e-invoicing", "/products/bytesbilling", "/services/finance-accounting"],
   "/services/web": ["/services/seo", "/services/digital-commerce", "/government-contractors/services/website-modernization"],
   "/services/app": ["/services/web-mobile-app-development", "/services/saas-product-development", "/services/emerging-technologies"],
-  "/services/seo": ["/services/marketing", "/ai-digital-marketing-denton-tx", "/services/web", "/case-studies"],
-  "/ai-digital-marketing-denton-tx": ["/services/marketing", "/services/seo", "/services/ai-automation", "/case-studies"],
-  "/services/marketing": ["/services/seo", "/ai-digital-marketing-denton-tx", "/services/advanced-analytics", "/products/byte-bots"],
+  "/services/seo": ["/services/marketing", "/services/web", "/case-studies"],
+  "/services/marketing": ["/services/seo", "/services/advanced-analytics", "/products/byte-bots"],
   "/services/ai-automation": ["/services/generative-ai", "/products/bytesagentic", "/government-contractors/services/data-ai-automation"],
   "/services/generative-ai": ["/services/ai-automation", "/products/byte-bots", "/services/government-proposal-technology"],
   "/services/data-modernization": ["/services/data-management", "/services/cloud-operations-migration", "/government-contractors/services/erp-financial-modernization"],
@@ -775,7 +765,6 @@ export const relatedPages: Record<string, string[]> = {
 
 /** "From the blog" on each service and product page, as post slugs. Unpublished posts are skipped. */
 export const pageReading: Record<string, string[]> = {
-  "/ai-digital-marketing-denton-tx": ["local-seo-factors", "how-is-ai-transforming-local-seo", "how-to-use-customer-reviews-to-power-local-seo", "understanding-generative-engine-optimization-geo"],
   "/services/ai-automation": ["ai-workflow-automation", "what-is-agentic-ai", "how-to-make-your-website-ai-agent-ready", "what-is-marketing-automation"],
   "/services/saas-product-development": ["api-first-development", "how-to-build-scalable-mobile-apps", "how-to-build-an-app-without-coding-guide"],
   "/services/web-mobile-app-development": ["all-you-need-to-know-about-web-app-development", "how-pwas-are-changing-the-game-for-businesses", "why-custom-mobile-app-development-is-better-for-business", "how-to-implement-dark-mode-in-web-design"],

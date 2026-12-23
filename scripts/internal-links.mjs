@@ -35,7 +35,6 @@ const { renamedPosts, retiredPosts } = await load("src/data/movedPosts.ts");
 const { splitLinks } = await load("src/lib/linkText.ts");
 const { serviceContent } = await load("src/data/serviceContent.ts");
 const { productContent } = await load("src/data/productContent.ts");
-const { dentonContent, DENTON_PATH } = await load("src/data/dentonContent.ts");
 const { governmentServices, govServicePath } = await load("src/data/governmentServices.ts");
 const staticPosts = JSON.parse(readFileSync(join(ROOT, "src/data/staticPosts.json"), "utf8"));
 
@@ -95,7 +94,7 @@ function markdown(text) {
 
 // ------------------------------------------------------------------ routes
 const routes = new Set([
-  "/", "/about", "/contact", "/careers", "/industries", "/e-invoicing", "/ai-digital-marketing-denton-tx", "/government-contractors", "/case-studies", "/blogs",
+  "/", "/about", "/contact", "/careers", "/industries", "/e-invoicing", "/government-contractors", "/case-studies", "/blogs",
   ...Object.keys(serviceContent).map((slug) => `/services/${slug}`),
   ...Object.keys(productContent).map((slug) => `/products/${slug}`),
   ...governmentServices.map(({ slug }) => govServicePath(slug)),
@@ -150,7 +149,6 @@ function fields(content) {
 const pageFields = new Map([
   ...Object.entries(serviceContent).map(([slug, content]) => [`/services/${slug}`, fields(content)]),
   ...Object.entries(productContent).map(([slug, content]) => [`/products/${slug}`, fields(content)]),
-  [DENTON_PATH, fields(dentonContent)],
   ...governmentServices.map((service) => [govServicePath(service.slug), {
     summary: service.summary,
     ...Object.fromEntries(service.faqs.map((faq, index) => [`faqs.${index}`, faq.a])),
