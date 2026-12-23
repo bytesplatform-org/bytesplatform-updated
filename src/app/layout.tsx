@@ -81,7 +81,7 @@ const ORG_JSONLD = {
   alternateName: "BytesPlatform",
   url: site.url,
   description:
-    "Technology studio building AI-powered products, web and mobile applications, CRM platforms and intelligent automation.",
+    "AI development and digital marketing company in Denton, Texas, building AI-powered products, web and mobile applications, CRM platforms and intelligent automation, and providing SEO, AI search visibility, paid advertising and social media marketing.",
   email: site.email,
   telephone: site.phoneHref.slice(4),
   sameAs: Object.values(site.social),
@@ -93,7 +93,12 @@ const ORG_JSONLD = {
     postalCode: site.address.postalCode,
     addressCountry: "US",
   },
-  areaServed: "Worldwide",
+  areaServed: [
+    { "@type": "City", name: "Denton, TX" },
+    { "@type": "AdministrativeArea", name: "Denton County, TX" },
+    { "@type": "AdministrativeArea", name: "Dallas-Fort Worth, TX" },
+    { "@type": "Country", name: "United States" },
+  ],
   knowsAbout: [
     "Artificial Intelligence",
     "AI Agents",
@@ -104,6 +109,12 @@ const ORG_JSONLD = {
     "SaaS",
     "Custom Software Development",
     "Digital Transformation",
+    "Digital Marketing",
+    "Search Engine Optimization",
+    "Local SEO",
+    "AI Search Optimization",
+    "Pay-Per-Click Advertising",
+    "Social Media Marketing",
   ],
 };
 
