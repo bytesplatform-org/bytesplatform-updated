@@ -670,7 +670,7 @@ export const serviceContent: Record<ServiceSlug, ServiceContent> = {
       ],
     },
     faqs: [
-      { q: "How long will it take to see results from SEO?", a: "SEO is a long-term strategy. Significant improvements typically take 3–6 months, though early results can appear within a few weeks, and weekly reports show you the progress as it happens." },
+      { q: "How long will it take to see results from SEO?", a: "SEO is a long-term strategy. Significant improvements typically take 3 to 6 months, though early results can appear within a few weeks, and weekly reports show you the progress as it happens." },
       { q: "Do I need to do anything to my website for SEO?", a: "We audit your site and optimize content, keywords and structure. You may need to approve some updates, but we handle the technical work." },
       { q: "Do you offer local SEO services?", a: "Yes. Local SEO helps your business rank in nearby searches and attract customers in your area." },
       { q: "Will SEO work for any type of business?", a: "SEO benefits businesses of every size and industry, from local stores to e-commerce platforms and service providers." },

@@ -76,8 +76,8 @@
     "hash": "c80695f8994548ad"
   },
   "/services/seo": {
-    "lastmod": "2026-12-21",
-    "hash": "5b186a832f56cacf"
+    "lastmod": "2026-12-23",
+    "hash": "b4181a21f7a574d4"
   },
   "/services/app": {
     "lastmod": "2026-12-21",
@@ -144,8 +144,8 @@
     "hash": "0857ac38a7711f00"
   },
   "/services/contact-center": {
-    "lastmod": "2026-11-20",
-    "hash": "bff1d8071f8a5267"
+    "lastmod": "2026-12-23",
+    "hash": "e7e147e8e94c790b"
   },
   "/services/finance-accounting": {
     "lastmod": "2026-12-21",
@@ -185,26 +185,26 @@
   },
   "/government-contractors/services/website-modernization": {
     "lastmod": "2026-12-23",
-    "hash": "6cf0f55bef9f5d3f"
+    "hash": "2bbaebe09076ac50"
   },
   "/government-contractors/services/portals-permitting-licensing": {
     "lastmod": "2026-12-23",
-    "hash": "f612291cef19b6ee"
+    "hash": "66d8970a7d7dc219"
   },
   "/government-contractors/services/crm-case-management": {
     "lastmod": "2026-12-23",
-    "hash": "7ddbc106336f253e"
+    "hash": "62770598ebe072cb"
   },
   "/government-contractors/services/erp-financial-modernization": {
     "lastmod": "2026-12-23",
-    "hash": "efc00e7f3f1b3d1d"
+    "hash": "9a494c9db339e7ee"
   },
   "/government-contractors/services/data-ai-automation": {
     "lastmod": "2026-12-23",
-    "hash": "a675f3e3d2ee4ec3"
+    "hash": "948f8fbf0044d084"
   },
   "/government-contractors/services/cloud-hosting-devsecops": {
     "lastmod": "2026-12-23",
-    "hash": "fea6032b3402ca9b"
+    "hash": "cf592a776d1b154b"
   }
 }

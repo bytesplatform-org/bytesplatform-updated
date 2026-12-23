@@ -251,7 +251,7 @@ export const governmentServices: GovernmentService[] = [
 export const governmentServiceShared = {
   howItWorks: [
     { lead: "Free discovery call (30 min).", line: "Tell us about the solicitation or the problem. We'll tell you honestly if we're a fit." },
-    { lead: "Assessment (1–2 weeks).", line: "We review your current site or system, users, data and compliance gaps. You get a findings report, a clear scope and a fixed quote." },
+    { lead: "Assessment (1 to 2 weeks).", line: "We review your current site or system, users, data and compliance gaps. You get a findings report, a clear scope and a fixed quote." },
     { lead: "Plan & design.", line: "We agree on scope, timeline and designs. Nothing is built until you sign off." },
     { lead: "Build in 2-week sprints.", line: "You see a working demo every two weeks and can change priorities." },
     { lead: "Test.", line: "Accessibility (WCAG 2.1 AA), security, and testing with your own staff." },

@@ -33,7 +33,7 @@ export const businessProcessServices = {
         {
           title: "Technical support",
           body: "Tiered help desk support for software, devices and accounts, troubleshooting, ticket triage and clean escalations to your engineering team.",
-          tags: ["Tier 1–2", "Help desk", "Escalations"],
+          tags: ["Tier 1 and 2", "Help desk", "Escalations"],
         },
         {
           title: "AI-assisted service",
