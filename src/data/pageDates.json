@@ -4,32 +4,32 @@
     "hash": "32254c3a38499851"
   },
   "/about": {
-    "lastmod": "2026-12-21",
-    "hash": "68a62aac5e6e7bae"
+    "lastmod": "2026-12-23",
+    "hash": "e83cc99db685f063"
   },
   "/contact": {
-    "lastmod": "2026-12-21",
-    "hash": "383ed4999705aeaa"
+    "lastmod": "2026-12-23",
+    "hash": "4c5584a092d37275"
   },
   "/careers": {
-    "lastmod": "2026-12-21",
-    "hash": "9195a9d707a4d3cf"
+    "lastmod": "2026-12-23",
+    "hash": "d338c6818bc61dc0"
   },
   "/industries": {
-    "lastmod": "2026-12-21",
-    "hash": "156192eaf1a19491"
+    "lastmod": "2026-12-23",
+    "hash": "49fe68baba3c22fa"
   },
   "/e-invoicing": {
-    "lastmod": "2026-12-21",
-    "hash": "9e4755ec5cd03245"
+    "lastmod": "2026-12-23",
+    "hash": "f7c0988c6096b39d"
   },
   "/government-contractors": {
     "lastmod": "2026-12-23",
-    "hash": "9aea6a1a517c9261"
+    "hash": "f880a155ab7989c9"
   },
   "/case-studies": {
-    "lastmod": "2026-12-21",
-    "hash": "936ccf6c32fcad75"
+    "lastmod": "2026-12-23",
+    "hash": "9631633c1c2047d9"
   },
   "/privacy-policy": {
     "lastmod": "2026-11-17",
@@ -44,8 +44,8 @@
     "hash": "e7f760577caef7da"
   },
   "/blogs": {
-    "lastmod": "2026-12-21",
-    "hash": "d227ca2752f2417a"
+    "lastmod": "2026-12-23",
+    "hash": "225f7dab157d3fed"
   },
   "/services/ai-automation": {
     "lastmod": "2026-12-21",
@@ -60,16 +60,16 @@
     "hash": "a64c1f7cb070fef2"
   },
   "/services/crm-erp-systems": {
-    "lastmod": "2026-11-20",
-    "hash": "8ba0edc24cb8fd45"
+    "lastmod": "2026-12-23",
+    "hash": "46d4d977e6a5c9fc"
   },
   "/services/government-proposal-technology": {
-    "lastmod": "2026-12-18",
-    "hash": "4af4201e3b639206"
+    "lastmod": "2026-12-23",
+    "hash": "e47e89b437b1c568"
   },
   "/services/e-invoicing-integration": {
-    "lastmod": "2026-12-18",
-    "hash": "637b01220c45937c"
+    "lastmod": "2026-12-23",
+    "hash": "5ebe94984ef85d6f"
   },
   "/services/web": {
     "lastmod": "2026-12-21",
@@ -128,16 +128,16 @@
     "hash": "16b7d168fbba33b1"
   },
   "/services/managed-services": {
-    "lastmod": "2026-12-21",
-    "hash": "b57f0e58d7adbdcc"
+    "lastmod": "2026-12-23",
+    "hash": "2b7d2b0055f6d8c0"
   },
   "/services/digital-infrastructure": {
     "lastmod": "2026-11-20",
     "hash": "5923691b890b51ec"
   },
   "/services/cybersecurity": {
-    "lastmod": "2026-12-18",
-    "hash": "51ac83cfe184673a"
+    "lastmod": "2026-12-23",
+    "hash": "2dd2d5e4feeb2998"
   },
   "/services/emerging-technologies": {
     "lastmod": "2026-12-18",
@@ -160,51 +160,51 @@
     "hash": "acef41fa98c57b33"
   },
   "/services/recruitment-process-outsourcing": {
-    "lastmod": "2026-11-20",
-    "hash": "5dc3cc2b536a4ab0"
+    "lastmod": "2026-12-23",
+    "hash": "2a986a9cdd48d7f4"
   },
   "/products/byte-bots": {
-    "lastmod": "2026-12-22",
-    "hash": "5654b026361b6b4e"
+    "lastmod": "2026-12-23",
+    "hash": "631e9afd73c5d620"
   },
   "/products/byte-suites": {
-    "lastmod": "2026-12-22",
-    "hash": "09f726acaa58a070"
+    "lastmod": "2026-12-23",
+    "hash": "b408448f868c4308"
   },
   "/products/bytesgov": {
     "lastmod": "2026-12-23",
-    "hash": "3a59ac9969fbb6c8"
+    "hash": "5adcf02b79d15950"
   },
   "/products/bytesbilling": {
-    "lastmod": "2026-12-22",
-    "hash": "2c667f42300a468f"
+    "lastmod": "2026-12-23",
+    "hash": "3842080339b3b8d7"
   },
   "/products/bytesagentic": {
-    "lastmod": "2026-11-20",
-    "hash": "28cfe184f0f41153"
+    "lastmod": "2026-12-23",
+    "hash": "03f1cd6f06423d10"
   },
   "/government-contractors/services/website-modernization": {
-    "lastmod": "2026-11-18",
-    "hash": "c68838a086b50b72"
+    "lastmod": "2026-12-23",
+    "hash": "6cf0f55bef9f5d3f"
   },
   "/government-contractors/services/portals-permitting-licensing": {
-    "lastmod": "2026-11-20",
-    "hash": "1e1655b4ede37ef9"
+    "lastmod": "2026-12-23",
+    "hash": "f612291cef19b6ee"
   },
   "/government-contractors/services/crm-case-management": {
-    "lastmod": "2026-11-18",
-    "hash": "261dc8857ca9f112"
+    "lastmod": "2026-12-23",
+    "hash": "7ddbc106336f253e"
   },
   "/government-contractors/services/erp-financial-modernization": {
-    "lastmod": "2026-11-20",
-    "hash": "922e6210f42e368f"
+    "lastmod": "2026-12-23",
+    "hash": "efc00e7f3f1b3d1d"
   },
   "/government-contractors/services/data-ai-automation": {
-    "lastmod": "2026-11-18",
-    "hash": "116b7f02e2eaac84"
+    "lastmod": "2026-12-23",
+    "hash": "a675f3e3d2ee4ec3"
   },
   "/government-contractors/services/cloud-hosting-devsecops": {
-    "lastmod": "2026-11-18",
-    "hash": "49c968e13d598534"
+    "lastmod": "2026-12-23",
+    "hash": "fea6032b3402ca9b"
   }
 }

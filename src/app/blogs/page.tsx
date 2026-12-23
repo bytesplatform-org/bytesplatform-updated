@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SHARE_IMAGE } from "@/lib/shareImage";
 import BlogShell from "@/components/blog/BlogShell";
 import BlogIndex from "@/components/blog/BlogIndex";
 import { getAllPosts } from "@/lib/blog";
@@ -9,9 +10,9 @@ export const revalidate = 1200;
 export const metadata: Metadata = {
   title: "Blog Insights on Web, SEO, Apps & Marketing",
   description:
-    "Guides and insights from Bytes Platform on web development, SEO, mobile apps, digital marketing and AI.",
+    "Guides and insights from Bytes Platform on web development, SEO, mobile apps, digital marketing and AI, written for growing businesses.",
   alternates: { canonical: "/blogs" },
-  openGraph: { title: "Blog · Bytes Platform", url: "/blogs" },
+  openGraph: { images: [SHARE_IMAGE], title: "Blog · Bytes Platform", url: "/blogs" },
 };
 
 export default async function Page() {

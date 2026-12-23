@@ -13,6 +13,8 @@ export type GovernmentService = {
   number: string;
   title: string;
   summary: string;
+  /** Search result description (119 to 140 characters). Falls back to the summary. */
+  metaDescription?: string;
   naics: string[];
   /** The 4 pills on the grid card. */
   tags: string[];
@@ -32,6 +34,7 @@ export const governmentServices: GovernmentService[] = [
     number: "01",
     title: "Website & digital service modernization",
     summary: "Accessible, fast sites on a CMS your staff can update, delivered with an Accessibility Conformance Report.",
+    metaDescription: "Government website modernization: accessible, fast sites on a CMS your staff can update, with an Accessibility Conformance Report.",
     naics: ["541511", "541512"],
     tags: ["WCAG 2.1 AA build", "ACR / VPAT", "Content migration", "CMS training"],
     image: "/govcon/websites.jpg",
@@ -67,6 +70,7 @@ export const governmentServices: GovernmentService[] = [
     number: "02",
     title: "Constituent portals, permitting & licensing",
     summary: "Online applications, payments and status tracking that replace paper forms and email queues.",
+    metaDescription: "Online permitting and licensing portals for agencies: applications, payments and status tracking that replace paper forms and email.",
     naics: ["541511", "541519"],
     tags: ["Online applications", "Payments", "Login.gov / SSO", "Status tracking"],
     image: "/govcon/portals.jpg",
@@ -103,6 +107,7 @@ export const governmentServices: GovernmentService[] = [
     number: "03",
     title: "CRM & case management",
     summary: "One view of every case, grant or constituent on Salesforce, Dynamics 365 or a custom build, with audit trails.",
+    metaDescription: "Government CRM and case management on Salesforce, Dynamics 365 or a custom build: one view of every case, grant or constituent.",
     naics: ["541511", "541512"],
     tags: ["Case workflows", "Role-based access", "Audit trails", "Reporting"],
     image: "/govcon/crm.jpg",
@@ -139,6 +144,7 @@ export const governmentServices: GovernmentService[] = [
     number: "04",
     title: "ERP & financial modernization",
     summary: "Finance, procurement and HR moved off legacy systems, or a DCAA-ready ERP for contractors.",
+    metaDescription: "ERP and financial modernization for agencies and contractors: finance, procurement and HR moved off legacy systems, DCAA ready.",
     naics: ["541512", "541519"],
     tags: ["ERP migration", "Integrations & APIs", "Data conversion", "DCAA-ready timekeeping"],
     image: "/govcon/erp.jpg",
@@ -174,6 +180,7 @@ export const governmentServices: GovernmentService[] = [
     number: "05",
     title: "Data, AI & intelligent automation",
     summary: "Document extraction and policy search with a person approving every output, plus clear governance records.",
+    metaDescription: "Government data and AI automation: document extraction and policy search with a person approving every output and clear governance.",
     naics: ["541511", "518210"],
     tags: ["Document AI", "Search assistants", "Human review", "Use-case inventory"],
     image: "/govcon/ai.jpg",
@@ -207,6 +214,7 @@ export const governmentServices: GovernmentService[] = [
     number: "06",
     title: "Cloud hosting & DevSecOps",
     summary: "Migration to US-region, FedRAMP-authorized clouds with security scanning on every deploy.",
+    metaDescription: "Government cloud hosting and DevSecOps: migration to US-region, FedRAMP-authorized clouds with security scanning on every deploy.",
     naics: ["518210", "541513"],
     tags: ["Cloud migration", "CI/CD scanning", "Monitoring", "Hardening"],
     image: "/govcon/cloud.jpg",
