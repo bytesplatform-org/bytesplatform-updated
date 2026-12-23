@@ -66,20 +66,6 @@ export function service({ name, description, path }: { name: string; description
   };
 }
 
-/** A service offered from the Denton office to named nearby cities, for a local landing page. */
-export function localService({ name, description, path, areas }: { name: string; description: string; path: string; areas: string[] }): Json {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name,
-    serviceType: ["Digital marketing", "Search engine optimization", "AI search optimization", "Pay-per-click advertising", "Social media marketing", "AI automation"],
-    description,
-    url: `${site.url}${path}`,
-    areaServed: areas.map((city) => ({ "@type": "City", name: `${city}, TX` })),
-    provider,
-  };
-}
-
 /** A Bytes Platform software product, for a product page. No price: the pages don't list one. */
 export function softwareApplication({ name, description, path }: { name: string; description: string; path: string }): Json {
   return {
