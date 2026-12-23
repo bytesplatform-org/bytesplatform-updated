@@ -62,7 +62,7 @@ export const audienceContent: Record<AudienceKey, AudienceContent> = {
       eyebrow: "For small businesses selling to government",
       headline: ["Look ready", "before you bid"],
       sub: "Find the right bids, submit compliant proposals, and show up with a website that passes a contracting officer's first look.",
-      cta: { label: "Try BytesGov free for 14 days", kind: "link", href: "/products/bytesgov" },
+      cta: { label: "Try BytesGov free for 7 days", kind: "link", href: "/products/bytesgov" },
     },
     form: { companyLabel: "Company name", helper: "Tell us what you sell and where you want to bid." },
   },
