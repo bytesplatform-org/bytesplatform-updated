@@ -254,7 +254,7 @@ export default function ServicePage({ content, indexed = false, explore }: { con
 
         {/* ----------------------------------------------------------- stack */}
         {stack && (
-          <div className={styles.marquee} aria-label={`${stack.label}: ${stack.items.join(", ")}`}>
+          <div className={styles.marquee} role="img" aria-label={`${stack.label}: ${stack.items.join(", ")}`}>
             <div className={styles.marqueeTrack} aria-hidden>
               {[0, 1].map((copy) => (
                 <span key={copy} className={styles.marqueeRun}>

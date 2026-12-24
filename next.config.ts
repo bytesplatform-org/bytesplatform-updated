@@ -20,6 +20,9 @@ const nextConfig: NextConfig = {
       { source: "/services", destination: "/#services", permanent: true },
       { source: "/products", destination: "/", permanent: true },
       { source: "/government-contractors/services", destination: "/government-contractors", permanent: true },
+      { source: "/blog", destination: "/blogs", permanent: true },
+      // iPhones ask for this address directly; the icon itself is src/app/apple-icon.png.
+      { source: "/apple-touch-icon.png", destination: "/apple-icon.png", permanent: true },
       // Denton page taken down pending team review; temporary so it can come back.
       { source: "/ai-digital-marketing-denton-tx", destination: "/services/marketing", permanent: false },
     ];

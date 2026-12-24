@@ -54,7 +54,7 @@ export default function StatsSection() {
           index: stat.querySelector("[data-stat-index]"),
           figure: stat.querySelector("[data-stat-figure]"),
           plus: stat.querySelector("[data-stat-plus]"),
-          label: stat.querySelector("dt"),
+          label: stat.querySelector("[data-stat-label]"),
         };
         gsap.set(parts.rule, { scaleX: 0 });
         gsap.set(parts.index, { opacity: 0, y: 10 });
@@ -101,27 +101,27 @@ export default function StatsSection() {
           </h2>
         </div>
 
-        <dl data-stats-list className="mt-[clamp(3.5rem,8vw,7rem)] grid gap-y-12 md:grid-cols-3 md:gap-x-[clamp(1.5rem,3vw,3rem)]">
+        <ul data-stats-list className="mt-[clamp(3.5rem,8vw,7rem)] grid gap-y-12 md:grid-cols-3 md:gap-x-[clamp(1.5rem,3vw,3rem)]">
           {STATS.map((stat, index) => (
-            <div key={stat.label} data-stat className="relative flex flex-col pt-5">
+            <li key={stat.label} data-stat className="relative flex flex-col pt-5">
               <Rule />
               <span data-stat-index className="order-1 text-[0.72rem] font-semibold tabular-nums tracking-[0.14em] text-ink-mute">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              {/* dt before dd for valid markup; flex order puts the figure first. */}
-              <dt className="order-3 mt-5 max-w-[22ch] text-[clamp(1rem,1.2vw,1.2rem)] leading-[1.4] tracking-[-0.015em] text-ink-mute">
+              {/* Label before figure for screen readers; flex order puts the figure first. */}
+              <p data-stat-label className="order-3 mt-5 max-w-[22ch] text-[clamp(1rem,1.2vw,1.2rem)] leading-[1.4] tracking-[-0.015em] text-ink-mute">
                 {stat.label}
-              </dt>
+              </p>
               {/* The clip lets the figure rise into place from below its baseline. */}
-              <dd className="order-2 mt-[clamp(1.5rem,3vw,2.75rem)] overflow-hidden pb-[0.08em] text-[clamp(4.5rem,10vw,10rem)] font-medium leading-[0.85] tracking-[-0.07em] text-ink tabular-nums">
+              <p className="order-2 mt-[clamp(1.5rem,3vw,2.75rem)] overflow-hidden pb-[0.08em] text-[clamp(4.5rem,10vw,10rem)] font-medium leading-[0.85] tracking-[-0.07em] text-ink tabular-nums">
                 <span data-stat-figure className="inline-block">
                   <span data-stat-value={stat.value}>{stat.value}</span>
                   <span data-stat-plus className="inline-block text-blue">+</span>
                 </span>
-              </dd>
-            </div>
+              </p>
+            </li>
           ))}
-        </dl>
+        </ul>
       </div>
     </section>
   );

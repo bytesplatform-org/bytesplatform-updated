@@ -255,7 +255,7 @@ export default function AboutPage() {
         </section>
 
         {/* --------------------------------------------------------- support */}
-        <div className={styles.marquee} aria-label={`Ongoing care: ${about.support.join(", ")}`}>
+        <div className={styles.marquee} role="img" aria-label={`Ongoing care: ${about.support.join(", ")}`}>
           <div className={styles.marqueeTrack} aria-hidden>
             {[0, 1].map((copy) => (
               <span key={copy} className={styles.marqueeRun}>

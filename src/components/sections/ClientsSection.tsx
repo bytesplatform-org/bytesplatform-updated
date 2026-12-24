@@ -27,7 +27,7 @@ const CLIENTS = [
   { name: "Paradise Helicopters", href: "https://paradisecopters.com/", logo: "/clients/brand14.png" },
   { name: "Safe Travel Charters", href: "https://safetravelcharters.com/", logo: "/clients/brand15.png" },
   { name: "Regal Arms", href: "https://regal-arms.com/", logo: "/clients/brand17.png" },
-  { name: "Exfoleez", href: "https://exfoleez.net/", logo: "/clients/brand18.jpg" },
+  { name: "Exfoleez", href: "https://exfoleez.shop/", logo: "/clients/brand18.jpg" },
   { name: "The Lab Co", href: "https://www.thelabco.net/", logo: "/clients/brand19.png" },
 ] as const;
 
