@@ -11,7 +11,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { registerHooks } from "node:module";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "src/data/pageDates.json");
@@ -30,10 +30,12 @@ registerHooks({
   },
 });
 
-const { serviceContent } = await import(join(ROOT, "src/data/serviceContent.ts"));
-const { productContent } = await import(join(ROOT, "src/data/productContent.ts"));
-const { governmentServices, governmentServiceShared, govServicePath } = await import(join(ROOT, "src/data/governmentServices.ts"));
-const { pageLinks, pageReading, relatedPages } = await import(join(ROOT, "src/data/internalLinks.ts"));
+// As file URLs: Windows paths (C:\...) can't be imported directly.
+const load = (path) => import(pathToFileURL(join(ROOT, path)).href);
+const { serviceContent } = await load("src/data/serviceContent.ts");
+const { productContent } = await load("src/data/productContent.ts");
+const { governmentServices, governmentServiceShared, govServicePath } = await load("src/data/governmentServices.ts");
+const { pageLinks, pageReading, relatedPages } = await load("src/data/internalLinks.ts");
 
 // Files that hold each page's own content. Shared parts (nav, footer, animation code,
 // styles) are left out on purpose, so a design tweak doesn't mark every page as edited.
@@ -86,7 +88,8 @@ for (const [path, files] of Object.entries(PAGE_FILES)) {
     .map((file) => {
       const full = join(ROOT, file);
       if (!existsSync(full)) throw new Error(`page-dates: ${file} (listed for ${path}) no longer exists`);
-      return readFileSync(full, "utf8");
+      // Git checks files out with CRLF on Windows; hash them as committed, with LF.
+      return readFileSync(full, "utf8").replaceAll("\r\n", "\n");
     })
     .join("\0");
 }

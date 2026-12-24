@@ -3,6 +3,8 @@ import { Inter } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { site } from "@/data/site";
+import { SHARE_IMAGE } from "@/lib/shareImage";
+import { ORG_ID } from "@/lib/structuredData";
 import ScrollIndicator from "@/components/ui/ScrollIndicator";
 import RouteTransition from "@/components/ui/RouteTransition";
 
@@ -76,10 +78,13 @@ export const viewport: Viewport = {
 const ORG_JSONLD = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
+  "@id": ORG_ID,
   name: site.name,
   legalName: site.legalName,
   alternateName: "BytesPlatform",
   url: site.url,
+  logo: `${site.url}/icon.svg`,
+  image: `${site.url}${SHARE_IMAGE.url}`,
   description:
     "AI development and digital marketing company in Denton, Texas, building AI-powered products, web and mobile applications, CRM platforms and intelligent automation, and providing SEO, AI search visibility, paid advertising and social media marketing.",
   email: site.email,

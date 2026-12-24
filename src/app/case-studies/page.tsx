@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SHARE_IMAGE } from "@/lib/shareImage";
+import { breadcrumbs, JsonLd } from "@/lib/structuredData";
 import CaseStudiesPage from "@/components/casestudies/CaseStudiesPage";
 
 const title = "Case Studies & Live Demos | Bytes Platform";
@@ -14,5 +15,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <CaseStudiesPage />;
+  return (
+    <>
+      <JsonLd data={breadcrumbs([{ name: "Case Studies", path: "/case-studies" }])} />
+      <CaseStudiesPage />
+    </>
+  );
 }

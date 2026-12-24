@@ -5,7 +5,7 @@ import GovServicePage from "@/components/govcon/GovServicePage";
 import { findGovernmentService, governmentServices, govServicePath } from "@/data/governmentServices";
 import { pageLinks } from "@/data/internalLinks";
 import { site } from "@/data/site";
-import { faqPage, JsonLd } from "@/lib/structuredData";
+import { faqPage, JsonLd, provider } from "@/lib/structuredData";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -45,7 +45,7 @@ export default async function Page({ params }: Props) {
       url,
       areaServed: { "@type": "Country", name: "United States" },
       audience: { "@type": "Audience", audienceType: "Government agencies and government contractors" },
-      provider: { "@type": "Organization", name: site.name, legalName: site.legalName, url: site.url },
+      provider,
     },
     {
       "@context": "https://schema.org",

@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import ActionPill from "@/components/ui/ActionPill";
 import { postLinks } from "@/data/internalLinks";
 import { site } from "@/data/site";
-import { breadcrumbs, faqPage, JsonLd, postFaqs } from "@/lib/structuredData";
+import { breadcrumbs, faqPage, JsonLd, postFaqs, provider } from "@/lib/structuredData";
 import GoogleSourceButton from "@/components/ui/GoogleSourceButton";
 import heroFoot from "@/components/ui/HeroFoot.module.css";
 import { categoryLabel, formatDate, imageUrl, postHeadings, readingMinutes, type Post, type PostSummary } from "@/lib/blog";
@@ -45,8 +45,8 @@ export default function PostView({ post, related }: { post: Post; related: PostS
     dateModified: post.updated ?? post.date,
     mainEntityOfPage: `${site.url}/blogs/${post.slug}`,
     image: post.detailImage ? imageUrl(post.detailImage, 1200) : undefined,
-    author: { "@type": "Organization", name: site.name, url: site.url, sameAs: [site.social.linkedin] },
-    publisher: { "@type": "Organization", name: site.name, url: site.url },
+    author: { ...provider, sameAs: [site.social.linkedin] },
+    publisher: provider,
   };
 
   return (

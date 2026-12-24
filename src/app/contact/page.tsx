@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SHARE_IMAGE } from "@/lib/shareImage";
+import { breadcrumbs, companyPage, JsonLd } from "@/lib/structuredData";
 import ContactPage from "@/components/contact/ContactPage";
 
 export const metadata: Metadata = {
@@ -11,5 +12,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <ContactPage />;
+  return (
+    <>
+      <JsonLd data={[companyPage("ContactPage", { name: "Contact", path: "/contact" }), breadcrumbs([{ name: "Contact", path: "/contact" }])]} />
+      <ContactPage />
+    </>
+  );
 }

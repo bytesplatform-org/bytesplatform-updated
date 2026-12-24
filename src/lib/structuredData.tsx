@@ -21,7 +21,16 @@ export function JsonLd({ data }: { data: Json | Json[] }) {
   );
 }
 
-export const provider = { "@type": "Organization", name: site.name, legalName: site.legalName, url: site.url };
+/** Identifies the company described in full in the root layout, so other schemas can point to it. */
+export const ORG_ID = `${site.url}/#organization`;
+
+export const provider = { "@type": "Organization", "@id": ORG_ID, name: site.name, legalName: site.legalName, url: site.url };
+
+/** The About or Contact page, whose subject is the company itself. */
+export function companyPage(type: "AboutPage" | "ContactPage", { name, path }: { name: string; path: string }): Json {
+  const url = `${site.url}${path}`;
+  return { "@context": "https://schema.org", "@type": type, "@id": url, url, name, mainEntity: { "@id": ORG_ID } };
+}
 
 /** FAQPage for the questions a page shows, or null when it shows none. */
 export function faqPage(faqs: readonly Faq[]): Json | null {

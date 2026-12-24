@@ -12,7 +12,7 @@
 import { readFileSync } from "node:fs";
 import { registerHooks } from "node:module";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -29,7 +29,8 @@ registerHooks({
   },
 });
 
-const load = (path) => import(join(ROOT, path));
+// As file URLs: Windows paths (C:\...) can't be imported directly.
+const load = (path) => import(pathToFileURL(join(ROOT, path)).href);
 const { postLinks, pageLinks, relatedPages, pageReading, relatedPosts, linkFixes } = await load("src/data/internalLinks.ts");
 const { renamedPosts, retiredPosts } = await load("src/data/movedPosts.ts");
 const { splitLinks } = await load("src/lib/linkText.ts");
