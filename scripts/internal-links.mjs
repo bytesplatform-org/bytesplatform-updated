@@ -37,6 +37,7 @@ const { splitLinks } = await load("src/lib/linkText.ts");
 const { serviceContent } = await load("src/data/serviceContent.ts");
 const { productContent } = await load("src/data/productContent.ts");
 const { governmentServices, govServicePath } = await load("src/data/governmentServices.ts");
+const { publishedExperts, expertPath } = await load("src/data/experts.ts");
 const staticPosts = JSON.parse(readFileSync(join(ROOT, "src/data/staticPosts.json"), "utf8"));
 
 // ------------------------------------------------------------------ posts
@@ -99,6 +100,7 @@ const routes = new Set([
   ...Object.keys(serviceContent).map((slug) => `/services/${slug}`),
   ...Object.keys(productContent).map((slug) => `/products/${slug}`),
   ...governmentServices.map(({ slug }) => govServicePath(slug)),
+  ...publishedExperts.map(({ slug }) => expertPath(slug)),
   ...[...posts.keys()].map((slug) => `/blogs/${slug}`),
 ]);
 // Pages people reach from the menu and footer only; they don't need links from content.
@@ -171,6 +173,12 @@ for (const [page, slugs] of Object.entries(pageReading)) {
 for (const service of governmentServices) {
   link("/government-contractors", govServicePath(service.slug));
   for (const slug of service.related) link(govServicePath(service.slug), govServicePath(slug));
+}
+// Team profiles link to the person's services and articles.
+for (const expert of publishedExperts) {
+  const from = expertPath(expert.slug);
+  for (const slug of expert.services) link(from, `/services/${slug}`);
+  for (const slug of expert.articles ?? []) link(from, `/blogs/${slug}`);
 }
 // Written straight into GovContractorsPage.tsx rather than read from data.
 link("/government-contractors", "/products/bytesgov");

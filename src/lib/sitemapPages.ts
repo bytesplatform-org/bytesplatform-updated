@@ -1,4 +1,5 @@
 import pageDates from "@/data/pageDates.json";
+import { expertPath, publishedExperts } from "@/data/experts";
 import { governmentServices, govServicePath } from "@/data/governmentServices";
 import { productLinks } from "@/data/products";
 import { serviceLinks } from "@/data/services";
@@ -44,6 +45,7 @@ export async function getSitemapPages() {
     ...serviceLinks.map(({ slug }) => page(`/services/${slug}`)),
     ...governmentServices.map(({ slug }) => page(govServicePath(slug))),
     ...productLinks.map(({ slug }) => page(`/products/${slug}`)),
+    ...publishedExperts.map(({ slug }) => page(expertPath(slug))),
     page("/privacy-policy"),
     page("/terms-conditions"),
     page("/refund-policy"),

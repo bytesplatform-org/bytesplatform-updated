@@ -32,6 +32,38 @@ export function companyPage(type: "AboutPage" | "ContactPage", { name, path }: {
   return { "@context": "https://schema.org", "@type": type, "@id": url, url, name, mainEntity: { "@id": ORG_ID } };
 }
 
+/** A team member's profile page: who they are, what they know, and that they work here. */
+export function profilePage(person: {
+  path: string;
+  name: string;
+  jobTitle: string;
+  description: string;
+  image?: string;
+  knowsAbout: string[];
+  sameAs: string[];
+}): Json {
+  const url = `${site.url}${person.path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": url,
+    url,
+    name: person.name,
+    mainEntity: {
+      "@type": "Person",
+      "@id": `${url}#person`,
+      name: person.name,
+      jobTitle: person.jobTitle,
+      description: person.description,
+      url,
+      image: person.image ? new URL(person.image, site.url).toString() : undefined,
+      knowsAbout: person.knowsAbout,
+      sameAs: person.sameAs.length ? person.sameAs : undefined,
+      worksFor: provider,
+    },
+  };
+}
+
 /** FAQPage for the questions a page shows, or null when it shows none. */
 export function faqPage(faqs: readonly Faq[]): Json | null {
   const items = faqs.filter((faq) => faq.q.trim() && faq.a.trim());

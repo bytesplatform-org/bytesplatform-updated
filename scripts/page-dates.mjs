@@ -35,6 +35,7 @@ const load = (path) => import(pathToFileURL(join(ROOT, path)).href);
 const { serviceContent } = await load("src/data/serviceContent.ts");
 const { productContent } = await load("src/data/productContent.ts");
 const { governmentServices, governmentServiceShared, govServicePath } = await load("src/data/governmentServices.ts");
+const { publishedExperts, expertPath } = await load("src/data/experts.ts");
 const { pageLinks, pageReading, relatedPages } = await load("src/data/internalLinks.ts");
 
 // Files that hold each page's own content. Shared parts (nav, footer, animation code,
@@ -108,6 +109,8 @@ for (const service of governmentServices) {
   const path = govServicePath(service.slug);
   contents[path] = withLinks(path, [service, governmentServiceShared]);
 }
+// Team profiles share one template too. Drafts aren't in the sitemap, so they have no date.
+for (const expert of publishedExperts) contents[expertPath(expert.slug)] = JSON.stringify(expert);
 
 const setIndex = process.argv.indexOf("--set");
 const forced = setIndex === -1 ? null : process.argv[setIndex + 1];
